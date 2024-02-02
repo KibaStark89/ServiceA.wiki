@@ -15,7 +15,7 @@ Instalamos el paquete Mailutils:
 
 Mandamos un mensaje de mortadelo a filemon:
 
-`su mortadelo`
+``su mortadelo``
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/167b2bb3-c862-447d-8068-8b86bed8090b)
 
