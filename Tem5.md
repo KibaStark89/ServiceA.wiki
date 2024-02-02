@@ -1,3 +1,5 @@
+<script src="https://gist.github.com/KibaStark89/324e048a6a29be97344253a3b7c8980d.js"></script>
+
 Comprobamos que funciona el servicio dns:
 
 `nslookup linux.tema5.abel.org`
