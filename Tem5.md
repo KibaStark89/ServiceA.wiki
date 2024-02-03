@@ -79,9 +79,11 @@ MAIL FROM:<mortadelo@tema5.abel.org>
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ed25b735-3c38-4f1c-b928-d68ba1288e25)
 
 RCPT TO:<david@tema5.abel.org>
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f73634bd-b518-480e-bfd0-55855a139a5c)
 
-DATA
+DATA:
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e382c449-0a59-4c28-bb70-314cd2dff529)
 
 SUBJECT:
