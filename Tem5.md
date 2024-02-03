@@ -72,6 +72,7 @@ Desde terminal entramos en diego:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b1a8317-d728-4120-b55c-8a5a5c231b1a)
 
 EHLO:
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1b816857-7da4-4da6-b8d9-ed8f8b1e0549)
 
 MAIL FROM:<mortadelo@tema5.abel.org>
@@ -89,7 +90,54 @@ DATA:
 SUBJECT:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0ca81b8e-14ee-4a56-9347-ab581d215d13)
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/81297b04-1195-4e0c-9557-923150ad81fe)
+
+## PRACTICA 5.4
+
+`cd /etc/postfix`
+
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c608f478-b524-4eec-b258-54958e9242ec)
+
+`gedit main.cf`
+
+Saludará a los clientes con el mensaje: 
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d7fb194e-7988-4448-b97d-7b708bfe7b94)
+
+Gestionará el dominio tunombre.net como local:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3e789067-9a34-46c3-be22-314692577ce7)
+
+
+Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/16 y desde el equipo local. (Lo realicé en casa, por lo que la ip en este caso es 192.168.x.0/24)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2ac9a9a3-a04b-484d-9576-2105d9912a42)
+
+Los buzones de los usuarios se almacenan en formato maildir en el directorio Maildir dentro del home de cada usuario y su tamaño máximo será de 1 GBytes. Y el tamaño máximo de los mensajes de correo será de 5 MBytes.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d8dd156e-c230-440a-aa23-c411511d0a90)
+
+Reiniciamos el servicio postfix:
+
+`systemctl reload postfix`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/067d3c58-8149-40ee-be92-c234b657e92a)
+
+Ahora vamos al gestor de correos evolution y añadimos la cuenta de David y de Diego para que permitan conexiones SMTP y conexiones SMTPS en el puerto 25 usando STARTTLS (usará un certificado digital autofirmado).
+
+Ya tenemos las cuentas creadas de antes, por lo que mando un mail de diego a david:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6cabe1bc-2154-42bd-9a4e-01a3acbf8e0a)
+
+Comprobamos que en evolution no puede ver el correo pero si en su carpeta de maildir:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5a197114-b47f-4191-b807-c4ad05def08d)
+
+
+
+
 
 
 
