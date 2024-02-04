@@ -223,6 +223,13 @@ Y aceptamos el certificado de forma temporal:
 
 Verifica que david tienen correos electrónicos entrantes en su buzón en su directorio Maildir, y que también puede visualizarlos a través de Evolution:
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/37320882-c52c-4de8-b005-b4cb1b3faa3d)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/53370dc1-41dc-49de-ba61-c62614e5ac0e)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c665818f-6846-49f7-bb59-a09b0bdd1d31)
+
+Y listo.
 
 
 
