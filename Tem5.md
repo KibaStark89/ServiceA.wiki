@@ -359,7 +359,7 @@ Confirmamos que podemos entrar con Diego:
 Puede ver los correos:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/50de8c93-7e46-4894-a1d5-e3fdd1f5d758)
 
-## Práctica 7
+## Práctica 5.7
 
 Instalación y configuración del servidor hMailServer en Windows
 
