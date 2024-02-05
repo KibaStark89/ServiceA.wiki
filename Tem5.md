@@ -93,7 +93,7 @@ SUBJECT:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/81297b04-1195-4e0c-9557-923150ad81fe)
 
-## PRACTICA 5.4
+## Práctica 5.4
 
 `cd /etc/postfix`
 
@@ -230,6 +230,219 @@ Verifica que david tienen correos electrónicos entrantes en su buzón en su dir
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c665818f-6846-49f7-bb59-a09b0bdd1d31)
 
 Y listo.
+
+## Práctica 5.6
+
+Cliente webmail Roundcube en Linux:
+
+En primer lugar configuramos un nuevo alias en nuestra zona dns:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4f589377-ca5f-4a9b-88f0-c4d15d9a8d27)
+
+Y comprobamos que funciona:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/baa152a0-2b16-4d5e-aa35-576271aa2151)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4e4401a3-80eb-4592-b9c3-9690e605f23b)
+
+
+Vamos a instalar MariaDB y vamos a configurarlo:
+
+`apt install mariadb-server`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/12f2ca05-787a-4949-a806-6f931e8b59cd)
+
+`mysql -u root -p`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c521ff36-e628-4018-b072-34153c213dec)
+
+`create database roundcubedb default character set utf8 collate utf8_general_ci;`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fb1c57c4-653e-4072-b6ba-da7dbc13d35f)
+
+`create user dbuser@localhost identified by 'alumno';`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/dfd47299-dbdc-4254-aefa-388b7085b14a)
+
+`grant all privileges on roundcubedb.* to dbuser@localhost;`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8e4ab76e-cea7-44c1-b88e-5c7c0f9f05a2)
+
+`flush privileges;`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4c25b977-8316-406f-bca2-f5575c18d85e)
+
+`exit`
+
+Ahora instalamos apache2 y luego php php8.1:
+
+`apt install apache2`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f235c756-d48a-4c43-b898-2d5866276e5c)
+
+`apt install php php8.1-gd php8.1-common php8.1-phpdbg php-imagick php8.1.imap php8.1.xml php8.1-opcache php8.1-mbstring php8.1-curl php8.1-zip php8.1-bz2 php8.1-intl php-mysql`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/993d9571-8f1c-444e-9a80-81fca68eda93)
+
+*Nota: si diese algún error y no encontrase alguno de los paquetes, se instalan de uno en uno y listo.
+
+Vamos a la carpeta de sites-available:
+
+`cd /etc/apache2/sites-available/`
+
+Hacemos un cp del archivo base:
+
+`cp 000-default.conf webmail.conf`
+
+Y ahora editamos el nuevo archivo:
+
+`gedit webmail.conf`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2cfa4875-aac2-4e56-9a18-bb705b1e37eb)
+
+`a2ensite webmail.conf`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/daa076ca-c08a-4c12-b54a-7ac76e71978d)
+
+Ahora debemos reiniciar el servicio de apache2:
+
+`systemctl reload apache2`
+
+Vamos a un navegador y descargamos roundcube:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/558b29a0-c9e6-4b89-a290-571bf5332089)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cc4ad41c-1acf-483f-86f0-6cebbeb84530)
+
+Ahora lo descomprimimos con el comando:
+
+`tar -xf roundcubemail-1.6.6-complete.tar.gz `
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/87b07a36-2f0f-4e09-8c80-60bef3cc6190)
+
+Y ahora creamos en /var/www una carpeta llamada roundcube y metemos los archivos descomprimidos en ella:
+
+`mv roundcubemail-1.6.6/* /var/www/roundcube/`
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/90813aaa-1bb7-4e41-8376-1d1cd5303dee)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3ae6c394-05fd-4869-8624-4782497ddb42)
+
+Ahora ponemos el comando para abrir el mysql:
+
+` mysql -u dbuser -p roundcubedb < /var/www/roundcube/SQL/mysql.initial.sql `
+
+Ahora vamos a un navegador y buscamos:
+
+http://webmail.tema5.abel.org/installer/
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bea0a23c-af68-4d7f-a2a4-3e77dfc7e857)
+
+Nos sale la instalación de roundcube.
+Comprobamos que no haya nada en rojo y damos a siguiente.
+
+Después tenemos que configurar la base de datos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1e262abb-a494-42b9-9549-dc607be8c100)
+
+Configuramos también el servicio imap y el smtp:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b06f8453-330d-4965-b2c6-43bac2b466a8)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/399a06b8-8ddb-4b2d-a105-fc734a6f9f55)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e3297d02-8287-4691-acfa-348b0b714276)
+
+Confirmamos que podemos entrar con Diego:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b51a904e-aa27-47e8-ab74-3db31895a226)
+
+Puede ver los correos:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/50de8c93-7e46-4894-a1d5-e3fdd1f5d758)
+
+## Práctica 7
+
+Instalación y configuración del servidor hMailServer en Windows
+
+Se instala .NET Framework en el servidor hMailServer
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1b2dd75b-3dee-445c-89ee-7c770266ed4c)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f84fba21-7aa0-4ce8-8fec-219a66e07461)
+
+A continuación, instalamos hMailServer:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/12153ff1-93c3-41fb-9894-557a4770f01a)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a3a15a08-dc09-4109-85bf-d16587ea7aab)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/85f64396-22f6-47e5-9739-adeba3de4bd1)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ca031232-1265-421f-90b0-175cdeb4dca1)
+
+Instala y configura el servidor hMailServer con las siguientes configuraciones:
+
+El servidor SMTP saludará a los clientes con el mensaje “WS2022.tunombre.net ESMTP hMailServer (Windows)”.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cc498770-7d7f-41d0-ba94-9120f24e90f0)
+
+Gestionará el dominio tunombre.net como local:
+Vamos a domain --> add:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2c877ec6-270d-4eb8-b2ad-42c576314745)
+
+El tamaño máximo de los mensajes de correo será de 5 MBytes:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a706f9cf-8f52-4cf2-a214-5b76defdbdb5)
+
+Se crearán las cuentas de correo y los buzones tendrán un tamaño máximo de 1GBytes:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/000a4f63-1791-40a2-9f33-eff5bfdf513a)
+
+Hacemos lo mismo con Zape.
+
+Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/16 y desde el equipo local.
+-Establecer el rango de IPs y no permitir las conexiones POP3:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a0fdf487-fa32-4fe6-a707-e0977a6f57ea)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cadecb11-de6f-435c-ab62-0cea0d5e8a49)
+
+Permitirá conexiones SMTP en el puerto 25:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/74a7cc01-0fab-456c-bdca-e6df312978c7)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b18937c6-8862-4dd5-8a4b-b574c298ffdb)
+
+Se requerirá autenticación SMTP para enviar correos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f4683ff2-f462-4202-ac68-1b397c8a55e6)
+
+Permitirá a los usuarios de la red virtual acceder a sus buzones de correo usando el protocolo IMAP (no estará disponible POP):
+
+Permitirá a los usuarios de la red virtual acceder a sus buzones de correo usando el protocolo IMAP:
+
+Desactivamos el Auto-ban porque puede dar problemas:
+
+Configura tu servidor DNS para que resuelva smtp.tunombre.net e imap.tunombre.net.
+-En el servidor DNS creamos una zona nueva:
+
+Sincronizamos las cuentas de Zipi y Zape en Evolution.
+Desactivar Firewall hMailServer:
+
+Sincroniza las cuentas de correo de zipi y zape en mozilla thunderbird y envía un correo electrónico de zipi a zape y otro de zape a zipi.
+Verifica que ambos usuarios tienen correos electrónicos entrantes y pueden visualizarlos a través de mozilla thunderbird.
+-Configuramos SSL para poder utilizar Thunderbird.
+-Requerir SSL en la red local y my computer:
+
+Requerir SSL en la red local y my computer:
+
+Hay que generar un certificado SSL y agregarlo:
+
+-Activamos STARTTLS en Evolution y ya podemos enviar correos con SSL:
+
+Instalamos Thunderbird y configuramos la cuenta del usuario zape:
+
+
+
+
+
+
 
 
 
