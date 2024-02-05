@@ -415,14 +415,19 @@ Se requerirá autenticación SMTP para enviar correos:
 
 Permitirá a los usuarios de la red virtual acceder a sus buzones de correo usando el protocolo IMAP (no estará disponible POP):
 
-Permitirá a los usuarios de la red virtual acceder a sus buzones de correo usando el protocolo IMAP:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/00e62cd7-cfa8-4c52-957e-089ec3d60c79)
 
 Desactivamos el Auto-ban porque puede dar problemas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d2408681-83b3-4a0f-8588-54b144ad2daa)
 
 Configura tu servidor DNS para que resuelva smtp.tunombre.net e imap.tunombre.net.
 -En el servidor DNS creamos una zona nueva:
 
-Sincronizamos las cuentas de Zipi y Zape en Evolution.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5a38ff34-d750-4e81-ac37-4a9ea418549c)
+
+Sincronizamos las cuentas de Zipi y Zape en Evolution:
+
 Desactivar Firewall hMailServer:
 
 Sincroniza las cuentas de correo de zipi y zape en mozilla thunderbird y envía un correo electrónico de zipi a zape y otro de zape a zipi.
