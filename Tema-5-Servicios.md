@@ -2,8 +2,6 @@
 
 Instalamos el servicio evolution:
 
-`apt-get install evolution`
-
 ``` console
 apt-get install evolution
 ```
@@ -12,7 +10,9 @@ apt-get install evolution
 
 Instalamos el servicio Postfix:
 
-`apt install postfix`
+``` console
+apt install postfix
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/62d3452e-38fc-44d5-8fb4-fde4eb928856)
 
@@ -22,15 +22,20 @@ Instalamos el servicio Postfix:
 
 Instalamos el paquete Mailutils:
 
-`apt install maiutils`
+```console
+apt install maiutils
+```
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/75c43308-84bd-4956-9cac-e42b86337b2d)
 
 Creamos los usuarios mortadelo, filemon, diego y david:
-`adduser mortadelo`
+```console
+adduser mortadelo
+```
 
 Comprobamos que funciona el servicio dns:
-
-`nslookup linux.tema5.abel.org`
+```console
+nslookup linux.tema5.abel.org
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6fb21a3f-f55c-4876-844b-765489463841)
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a9067679-2d9f-4df5-a27f-d976f9b68748)
@@ -39,11 +44,15 @@ Mandamos un mensaje de mortadelo a filemon:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/64761594-f46f-40b5-964a-fa6b15cffdeb)
 
+```console
 su filemon
-
-`cd /var/mail`
-
-`cat filemon`
+```
+```console
+cd /var/mail
+```
+```console
+cat filemon
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ff7ad943-334f-4fc1-87fd-db16410dd3e4)
 
@@ -64,14 +73,20 @@ Enviamos mail de david a diego:
 
 Desde terminal entramos en diego:
 
-`cd /var/mail`
-`cat diego`
+```console
+cd /var/mail
+```
+```console
+cat diego
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d8780b2f-d330-4723-b303-7e8ff67eca75)
 
 ## Práctica 5.3
 
-`telnet localhost 25`
+```console
+telnet localhost 25
+´´`
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b1a8317-d728-4120-b55c-8a5a5c231b1a)
 
@@ -99,12 +114,16 @@ SUBJECT:
 
 ## Práctica 5.4
 
-`cd /etc/postfix`
+```console
+cd /etc/postfix
+```
 
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c608f478-b524-4eec-b258-54958e9242ec)
 
-`gedit main.cf`
+```console
+gedit main.cf
+```
 
 Saludará a los clientes con el mensaje: 
 
@@ -113,7 +132,6 @@ Saludará a los clientes con el mensaje:
 Gestionará el dominio tunombre.net como local:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3e789067-9a34-46c3-be22-314692577ce7)
-
 
 Solo permitirá el reenvío de correos enviados desde la red 180.180.X.0/16 y desde el equipo local. (Lo realicé en casa, por lo que la ip en este caso es 192.168.x.0/24)
 
@@ -125,7 +143,9 @@ Los buzones de los usuarios se almacenan en formato maildir en el directorio Mai
 
 Reiniciamos el servicio postfix:
 
-`systemctl reload postfix`
+```console
+systemctl reload postfix
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/067d3c58-8149-40ee-be92-c234b657e92a)
 
@@ -137,9 +157,12 @@ Ya tenemos las cuentas creadas de antes, por lo que mando un mail de diego a dav
 
 Comprobamos que en evolution no puede ver el correo pero si en su carpeta de maildir:
 
+```console
 su david
-
-`cd /home/david/Maildir/new`
+```
+```console
+cd /home/david/Maildir/new
+```
 
 Y hacemos un cat al archivo:
 
@@ -149,33 +172,46 @@ Y hacemos un cat al archivo:
 
 Instalación y configuración del servidor Dovecot POP/IMAP en Linux.
 
-`apt install dovecot-imapd dovecot-pop3d`
+```console
+apt install dovecot-imapd dovecot-pop3d
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d4226371-9bea-40b4-9b36-63a6df078463)
 
-`cd /usr/share/dovecot/`
-
-`gedit dovecot-openssl.cnf`
+```console
+cd /usr/share/dovecot/
+```
+```console
+gedit dovecot-openssl.cnf
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2dcdefe1-ddb5-41e1-9e3a-a3a10097e9a7)
 
 Creamos el siguiente directorio:
 
-`mkdir /etc/dovecot/ssl`
+```console
+mkdir /etc/dovecot/ssl
+```
 
-`./mkcert.sh`
+```console
+./mkcert.sh
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/31d0bfc2-10d9-482f-b689-e6ba9f487d2c)
 
 Configura el servidor Dovecot POP/IMAP en Linux con las siguientes configuraciones:
 
-`cd /etc/dovecot/conf.d/`
+```console
+cd /etc/dovecot/conf.d/
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/021b4410-0510-4f62-b336-7ebdb542fba8)
 
 Permitirá a los usuarios de la red virtual acceder a sus buzones de correo. Para ello hay que configurar el parámetro mail_location en el fichero /etc/dovecot/conf.d/10-mail.conf para que recoja los correos de la ruta maildir del home de cada usuario (tal y como se configuró el servidor smtp):
 
-`gedit 10-mail.conf`
+```console
+gedit 10-mail.conf
+```
 
 Comentamos la línea 30 y descomentamos la 24:
 
@@ -183,7 +219,9 @@ Comentamos la línea 30 y descomentamos la 24:
 
 Solo se permitirán conexiones seguras:
 
-`gedit 10-ssl.conf`
+```console
+gedit 10-ssl.conf
+```
 
 Comprobamos que la línea 12 y 13 existen:
 
@@ -191,17 +229,23 @@ Comprobamos que la línea 12 y 13 existen:
 
 Comprobar que existen los siguientes ficheros:
 
-`cat /etc/dovecot/private/dovecot.pem`
+```console
+cat /etc/dovecot/private/dovecot.pem
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8b29c147-d3f0-4c93-9267-5981d759f0bb)
 
-`cat /etc/dovecot/private/dovecot.key`
+```console
+cat /etc/dovecot/private/dovecot.key
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c2b373d1-6fba-4a69-b8d1-9c31ce9964a2)
 
 Los métodos de autenticación permitidos serán PLAIN y LOGIN:
 
-`gedit 10-auth.conf`
+```console
+gedit 10-auth.conf
+```
 
 Descomentamos la línea 10 y ponemos no:
 
@@ -209,7 +253,9 @@ Descomentamos la línea 10 y ponemos no:
 
 Reiniciamos el servicio postfix:
 
-`systemctl reload postfix`
+```console
+systemctl reload postfix
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/067d3c58-8149-40ee-be92-c234b657e92a)
 
@@ -252,39 +298,56 @@ Y comprobamos que funciona:
 
 Vamos a instalar MariaDB y vamos a configurarlo:
 
-`apt install mariadb-server`
+```console
+apt install mariadb-server
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/12f2ca05-787a-4949-a806-6f931e8b59cd)
 
-`mysql -u root -p`
+```console
+mysql -u root -p
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c521ff36-e628-4018-b072-34153c213dec)
 
-`create database roundcubedb default character set utf8 collate utf8_general_ci;`
+```console
+create database roundcubedb default character set utf8 collate utf8_general_ci;
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fb1c57c4-653e-4072-b6ba-da7dbc13d35f)
 
-`create user dbuser@localhost identified by 'alumno';`
+```console
+create user dbuser@localhost identified by 'alumno';
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/dfd47299-dbdc-4254-aefa-388b7085b14a)
 
-`grant all privileges on roundcubedb.* to dbuser@localhost;`
+```console
+grant all privileges on roundcubedb.* to dbuser@localhost;
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8e4ab76e-cea7-44c1-b88e-5c7c0f9f05a2)
 
-`flush privileges;`
+```console
+flush privileges;
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4c25b977-8316-406f-bca2-f5575c18d85e)
 
-`exit`
-
+```console
+exit
+```
 Ahora instalamos apache2 y luego php php8.1:
 
-`apt install apache2`
+```console
+apt install apache2
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f235c756-d48a-4c43-b898-2d5866276e5c)
 
-`apt install php php8.1-gd php8.1-common php8.1-phpdbg php-imagick php8.1.imap php8.1.xml php8.1-opcache php8.1-mbstring php8.1-curl php8.1-zip php8.1-bz2 php8.1-intl php-mysql`
+```console
+apt install php php8.1-gd php8.1-common php8.1-phpdbg php-imagick php8.1.imap php8.1.xml php8.1-opcache php8.1-mbstring php8.1-curl php8.1-zip php8.1-bz2 php8.1-intl php-mysql
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/993d9571-8f1c-444e-9a80-81fca68eda93)
 
@@ -292,25 +355,35 @@ Ahora instalamos apache2 y luego php php8.1:
 
 Vamos a la carpeta de sites-available:
 
-`cd /etc/apache2/sites-available/`
+```console
+cd /etc/apache2/sites-available/
+```
 
 Hacemos un cp del archivo base:
 
-`cp 000-default.conf webmail.conf`
+```console
+cp 000-default.conf webmail.conf
+```
 
 Y ahora editamos el nuevo archivo:
 
-`gedit webmail.conf`
+```console
+gedit webmail.conf
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2cfa4875-aac2-4e56-9a18-bb705b1e37eb)
 
-`a2ensite webmail.conf`
+```console
+a2ensite webmail.conf
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/daa076ca-c08a-4c12-b54a-7ac76e71978d)
 
 Ahora debemos reiniciar el servicio de apache2:
 
-`systemctl reload apache2`
+```console
+systemctl reload apache2
+```
 
 Vamos a un navegador y descargamos roundcube:
 
@@ -320,13 +393,17 @@ Vamos a un navegador y descargamos roundcube:
 
 Ahora lo descomprimimos con el comando:
 
-`tar -xf roundcubemail-1.6.6-complete.tar.gz `
+```console
+tar -xf roundcubemail-1.6.6-complete.tar.gz 
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/87b07a36-2f0f-4e09-8c80-60bef3cc6190)
 
 Y ahora creamos en /var/www una carpeta llamada roundcube y metemos los archivos descomprimidos en ella:
 
-`mv roundcubemail-1.6.6/* /var/www/roundcube/`
+```console
+mv roundcubemail-1.6.6/* /var/www/roundcube/
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/90813aaa-1bb7-4e41-8376-1d1cd5303dee)
 
@@ -334,7 +411,9 @@ Y ahora creamos en /var/www una carpeta llamada roundcube y metemos los archivos
 
 Ahora ponemos el comando para abrir el mysql:
 
-` mysql -u dbuser -p roundcubedb < /var/www/roundcube/SQL/mysql.initial.sql `
+```console
+ mysql -u dbuser -p roundcubedb < /var/www/roundcube/SQL/mysql.initial.sql 
+```
 
 Ahora vamos a un navegador y buscamos:
 
