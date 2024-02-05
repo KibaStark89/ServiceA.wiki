@@ -4,6 +4,10 @@ Instalamos el servicio evolution:
 
 `apt-get install evolution`
 
+``` console
+apt-get install evolution
+```
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/580c32be-3204-4b6e-9890-7fe57a8c897f)
 
 Instalamos el servicio Postfix:
@@ -442,10 +446,6 @@ Hay que generar un certificado SSL y agregarlo:
 -Activamos STARTTLS en Evolution y ya podemos enviar correos con SSL:
 
 Instalamos Thunderbird y configuramos la cuenta del usuario zape:
-
-
-
-
 
 
 
