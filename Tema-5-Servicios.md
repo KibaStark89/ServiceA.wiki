@@ -86,7 +86,7 @@ cat diego
 
 ```console
 telnet localhost 25
-´´`
+```
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b1a8317-d728-4120-b55c-8a5a5c231b1a)
 
