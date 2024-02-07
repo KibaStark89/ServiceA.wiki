@@ -9,6 +9,8 @@ Instalación y configuración básica del servidor de mensajería instantánea e
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3ff47c02-4493-4752-b653-6527087e51c0)
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/77b6c78b-5dfb-4b7d-91ee-bc9add53fccf)
+
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d7ae5a19-9051-42e0-abd3-ef42a8b4b495)
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5bbbbdf3-c5e5-4eae-807a-f1b6628decc4)
@@ -49,14 +51,48 @@ Y añadimos también aquí los usuarios y aceptamos el certificado:
 
 Ahora creamos por ejemplo una sala:
 
-
-
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/484c4bff-350e-4ce8-ae20-e631e7ac29da)
-
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/db844b1e-df89-4438-8fdc-2ee302a21832)
 
+Podemos comprobar que entre usuarios pueden hablar:
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/03f8fbc3-31f1-4ae6-aca5-b0a060217840)
 
+## Práctica 6.2
 
+## Práctica 6.4
+
+Instalación de un chat en un sitio web. Añade una página al sitio web creado en el tema 4 que contenga un chat. Comprueba el funcionamiento.
+-Instalamos Xampp en una máquina:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d3aa4016-f69f-46c1-934b-b3ba5e9886ef)
+
+Arrancamos MySQL y Apache y accedemos a phpmyadmin
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/267fe7b1-37e6-42f4-8744-db3d822babf9)
+
+Accedemos a phpmyadmin y creamos una base de datos para el chat:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fd343aa2-8625-489e-b886-decede731014)
+
+En un proyecto en github de chat en php, mysql y javascript podemos descargar la base de datos y la importamos:
+
+[https://github.com/configuroweb/chat_project](https://github.com/configuroweb/chat_project)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7733c531-874e-48d8-89b1-a2393e5a07a0)
+
+Importamos la base de datos del proyecto que hemos descargado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/044d902c-c1a4-4f74-80e7-882bc7b53ee1)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/11832de0-e33f-4952-9af6-854f151054fb)
+
+Descargamos los archivos de php y los pegamos en el sitio web en “c:\xampp\htdocs”:
+
+[Archivos de configuración:](https://github.com/configuroweb/chat_project)
+
+Podemos modificar los ficheros php con un editor:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b16c164d-b5b0-44b0-aa92-08f1aaf63e4a)
 
