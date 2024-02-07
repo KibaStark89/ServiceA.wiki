@@ -68,6 +68,10 @@ Instalación de un chat en un sitio web. Añade una página al sitio web creado 
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d3aa4016-f69f-46c1-934b-b3ba5e9886ef)
 
+Modificamos el archivo de configuración de apache para que la ruta del directorio sea la que hemos puesto nosotros:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2c66f006-ff57-4202-b8bb-f5061347ac4d)
+
 Arrancamos MySQL y Apache y accedemos a phpmyadmin
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/267fe7b1-37e6-42f4-8744-db3d822babf9)
@@ -96,3 +100,21 @@ Podemos modificar los ficheros php con un editor:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b16c164d-b5b0-44b0-aa92-08f1aaf63e4a)
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/038fb980-0f77-4e65-9904-d36bb85a48e8)
+
+Accedemos al sitio web y ya podemos crear usuarios y chatear:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/56ab0661-fba4-46e8-8081-4afb5777233e)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3f77abd0-ea81-434d-a84e-ca281ac42199)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ee547cdf-6379-4662-ad2c-564f78fabad9)
+
+Ahora podemos comprobar con dos usuarios que llegan mensajes al chat:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5546d5cb-ecbb-41fd-b29e-976457b8c809)
+
+Y podemos ver en la base de datos tanto el chat como el registro:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/29113355-35d7-4ca9-b0b2-e45d21a36d58)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6775fb30-21f2-4155-9739-9df7ba5165d4)
