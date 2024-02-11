@@ -105,6 +105,37 @@ En otra máquina podemos acceder a la playlist:
 
 ## PRÁCTICA 7.2
 
+Realiza la instalación y configuración de un servidor multimedia Plex en Windows (Server 2022 o 10) y la aplicación cliente en un equipo distinto. Comparte documentos de audio y vídeo y demuestra que se pueden reproducir en el equipo cliente sin necesidad de tener almacenados dichos documentos en local.
+
+Descargamos e instalamos el servidor Plex en un equipo.
+
+https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows#plex-media-server
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/160e2734-e4a4-4b43-a3d5-5b51fb728700)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/38b803e3-d328-46d4-a9a5-f5a4efd8de30)
+
+En otra máquina instalamos el cliente:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e98d20f1-8cae-4a30-a36c-58cb1d335b61)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2238f1c8-aa52-48c3-98d6-26f5dac7b905)
+
+Vamos a configurar el servidor de plex:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/19c08e5b-c2c9-46e1-93f3-77f02a1e97c7)
+
+Añadimos un par de bibliotecas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e587f902-c82f-41a8-854a-c3e421c7de4e)
+
+Ahora podemos revisar que dichas bibliotecas aparecen:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e22f8aa2-90d7-4db3-bc2d-49be61cbe6b1)
+
+Y comprobamos que hay archivos en ambas:
+
+
+
+
 ```console
 
 ```
