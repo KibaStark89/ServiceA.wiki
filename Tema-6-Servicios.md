@@ -1,4 +1,4 @@
-## Práctica 1
+## Práctica 6.1
 
 Instalación y configuración básica del servidor de mensajería instantánea ejabberd sobre Windows Server 2022. Para ello sigue los siguientes pasos:
 • Instala y configura el servicio ejabberd.
@@ -60,6 +60,156 @@ Podemos comprobar que entre usuarios pueden hablar:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/03f8fbc3-31f1-4ae6-aca5-b0a060217840)
 
 ## Práctica 6.2
+Realizar un manual incluyendo capturas de pantalla de los pasos a realizar para llevar a cabo la instalación del servicio de mensajería instantánea openfire en Linux. Para ello sigue los siguientes pasos:
+
+Debemos instalar Java en primer lugar y después descargar Openfire desde la página web.
+
+_**Nota: en este caso al usar la versión xubuntu 22.04 instalamos la versión 11:**_
+
+`apt install openjdk-11-jre`
+
+```console
+apt install openjdk-11-jre
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9524422f-afa4-499b-a628-908dba83f55c)
+
+Una vez instalado vamos al navegador y descargamos Openfire:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c0f2b785-0ff1-43c5-b69b-cde625ef8a14)
+
+Vamos a descargar y descomprimimos el archivo:
+
+`tar -xvf openfire_4_8_0.tar.gz`
+
+```console
+tar -xvf openfire_4_8_0.tar.gz
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/295ffcfb-95bf-4b04-948d-85192921900d)
+
+Ahora movemos openfire a la carpeta /opt:
+
+`mv openfire /opt`
+
+```console
+mv openfire /opt
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/48fa63d2-1f2e-45fc-99ee-4bb4a4487e44)
+
+Nos movemos a la ruta /opt y comprobamos que se ha movido correctamente:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ff06f76f-c642-49c1-a258-5c6a0bb80257)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d7c0e7ef-53c5-4600-8b77-60871a2b18b1)
+
+Ahora accedemos a la ruta openfire/bin:
+
+`cd openfire/bin`
+
+```console
+cd openfire/bin
+```
+
+Y aquí iniciamos el servicio openfire:
+
+`/opt/openfire/bin/openfire start`
+
+```console
+/opt/openfire/bin/openfire start
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/eb2fad82-1231-4742-bff2-094dae0a13bb)
+
+
+Ahora vamos al navegador y accedemos al servicio poniendo _“localhost:9090”_ o _“dominio:9090”_
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cd4d54ee-aa60-4077-a352-9201fe475d40)
+
+Elegimos como idioma el español y configuramos el dominio y el host:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/04675c38-1d02-4493-bc35-ae6891ff9478)
+
+Elegimos base de datos interna:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/77245fdb-ca7a-4d82-9fd0-b38323ff0360)
+
+Y el perfil lo dejamos por defecto:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9cf1d92f-fd86-4e7d-95e3-a6794a0b6c59)
+
+Creamos la cuenta de administrador:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/891f7e41-7fe5-4dbd-a919-93670ddae60e)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1fd1324f-c077-445e-9e37-7686d9350acc)
+
+Ahora vamos a crear los usuarios diego, david, zipi y zape:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ce53134d-0b1d-440c-83ca-f04f5613ed70)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cf3240c7-4aac-41c7-86ea-0c81898abb34)
+
+Ahora en el servidor de windows nos descargamos el cliente de mensajería instantánea PSI:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5e3a1c0c-2cbb-4ad1-aa26-2a820f5cd148)
+
+Lo descomprimimos y damos a psi-portable:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/94ed5a09-c6ca-48fe-a1c2-a2b37a4b0210)
+
+Antes de añadir una cuenta nueva nos vamos a linux y descargamos Spark:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4e78b5fe-26c9-4b99-8e7e-89bf5b51f82c)
+
+Y lo descompromismos:
+
+`tar -xvf spark_3_0_2.tar.gz`
+
+```console
+tar -xvf spark_3_0_2.tar.gz
+```
+
+Y lo movemos a /opt:
+
+`mv Spark/ /opt/`
+
+```console
+mv Spark/ /opt/
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/99bfd7e7-22f7-4237-abd0-7c2e72c0c716)
+
+Ahora usamos el comando:
+
+`/bin/bash Spark`
+
+```console
+/bin/bash Spark
+```
+
+Sincronizamos dos cuentas en Spark y dos en PSI:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/882ca3c6-4021-4383-993d-355704924fea)
+
+
+```console
+
+```
+```console
+
+```
+```console
+
+```
+```console
+
+```
+```console
+
+```
+```console
+
+```
+
 
 ## Práctica 6.4
 
