@@ -330,12 +330,88 @@ Y volvemos a ejecutar el comando:
 /usr/lib/mailman/bin/check_perms -f
 ```
 
-
-```console
-
-```
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fe8f8e90-ffd1-4b74-8669-8ad2b019a192)
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/58f79b23-8361-4030-9ad0-22fb1e291d93)
+
+Nos pide reiniciar el servicio de apache2:
+
+```console
+systemctl restart apache2
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/923c2ace-4aad-45dc-8a6b-f35e834ef9f4)
+
+Ahora nos vamos a la ruta /etc/mailman y editamos el archivo mm_cfg.py:
+
+```console
+gedit mm_cfg.py
+```
+Ponemos “listas.tema6.abel.org” en el “DEFAULT_URL_HOST
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2d99f1b2-0925-4076-9c70-6c36796f08f1)
+
+Descomentamos la línea 111:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e94020f8-53b0-494a-90e4-e54dd1b78afb)
+
+Copiamos el fichero apache.conf en la ruta /etc/apache2/sites-available/ y lo renombramos:
+
+```console
+cp apache.conf /etc/apache2/sites-available/mailman.conf
+```
+Editamos el archivo, descomentamos desde la línea 44 a la 69, en la 45 ponemos nuestro servidor y comentamos la línea 46:
+
+```console
+gedit mailman.conf
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a4354f4a-5e26-418b-a42a-41fc4ba10069)
+
+Guardamos y activamos este archivo:
+
+```console
+a2ensite mailman.conf 
+```
+Y reiniciamos el servicio de apache2:
+
+```console
+systemctl reload apache2
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5ddfaae3-4588-4420-9411-346802e379ff)
+
+Creamos la lista de distribución mailman e indicamos la persona que gestionará la lista.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0be6963e-891a-45dd-9d3c-08a3fc563939)
+
+En el fichero “mm-cfg.py” podemos ver la URL que necesitamos para acceder desde el navegador, en la línea 60:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bd7cf7ba-f021-4db5-84c7-5a408e7e9cea)
+
+http://listas.tema6.abel.org/cgi-bin/mailman/listinfo
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d2a9897d-e9ed-464f-b839-d57279cf4baa)
+
+Damos a mailman e introducimos la contraseña (alumno):
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e5ad11fa-df47-4a64-a78f-4162849baf21)
+
+Entramos en “Membership Management” y damos en “Mass Subscription”-
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f61f0821-ab22-4c8d-ad9a-e7fdd9077c50)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1c3c740f-3016-45c6-9d1f-1009cf1da875)
+
+En membership list ya vemos los usuarios:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0529456d-1fda-49d2-a1b2-98e46d8dcc40)
+
+
+
+
+
+
+```console
+```
 
 ## Práctica 6.4
 
