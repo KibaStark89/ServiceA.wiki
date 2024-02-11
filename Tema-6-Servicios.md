@@ -188,27 +188,153 @@ Ahora usamos el comando:
 
 Sincronizamos dos cuentas en Spark y dos en PSI:
 
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/882ca3c6-4021-4383-993d-355704924fea)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4160cd56-cffa-41d6-9fa1-bd03785e6ef4)
+
+En avanzadas nos aseguramos que el servidor esté puesto:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ab983af4-37e5-4a88-b8ae-387834f7423d)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ef17e3f2-6ecd-4bf0-9015-91f20af01c7d)
+
+En windows ponemos en PSI las otras dos cuentas.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f60b699c-6a48-453b-bc30-85c81f27fabe)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8d735fc2-7297-40f1-8105-e65bbc288c0e)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4d948833-529a-4d1e-b014-3bc6d6853a65)
+
+Aceptamos el certificado dando a conectar de todos modos:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4f412bf2-54ee-4350-b660-f3897d7e3767)
+
+Ahora añadimos un contacto:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c8505731-7c64-4b3d-955a-8a21a7e0d13b)
+
+Una vez que tenemos añadidos contactos tanto en psi como en spark, podemos conversar en un chat:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4e010da1-f540-492c-b2fd-f7cf13eccc10)
+
+
+## Práctica 6.3
+
+Debemos tener una máquina xubuntu 22.04 con postfix y dovecot. Además debemos tener en dns los siguientes alias:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d2429b6f-b44e-458b-b7b1-2f8df56a9e64)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/da4189fa-2b49-4b52-836b-a5ea7b8d8b95)
+
+Tenemos todo lo previo ya instalado, por lo que instalamos mailman:
+
+`apt install mailman`
+
+```console
+apt install mailman
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/43e53eb5-5a3e-40c1-bd0b-74f4b49337fb)
+
+Configuramos postfix:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4c2a0937-eada-4c01-bf19-68af654a024d)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/04cb86c0-451c-4a5f-94c6-df6f36876104)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/28b901fe-b0ba-49af-9749-f799eb12175a)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e84f35e5-91f9-43d3-ab96-83e17f206908)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2797bf25-a694-4629-afd7-adf3010a1f0b)
+
+Debemos tener los usuarios mortadelo, filemon, diego y david (yo los tengo de prácticas anteriores):
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/30c35b92-5eea-48ee-a127-cb0067c980bb)
+
+Y accedemos con esos usuarios:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/37c9494b-d4b7-4016-88b1-275024819738)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/40b182c2-bb66-4f57-bab8-18d4bd806bd2)
+
+No actualizamos, esto lo hacemos con todos los usuarios.
+
+Ahora vamos a configurar dovecot:
+
+`gedit dovecot-openssl.cnf`
+
+```console
+gedit dovecot-openssl.cnf
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/912165c3-2659-4361-ae2d-fcec0944141c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/92ccb7ee-8fbf-4327-b408-bb7e9f6f3fab)
+
+Si no tenemos ya creada la carpeta ssl en /etc/dovecot debemos crearla (yo ya la tengo):
+
+```console
+mkdir /etc/dovecot/ssl
+```
+
+En la ruta usr/share/dovecot, ejecutamos ./mkcert.sh:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c9eff4ed-ede3-4306-a5fb-1eb36063f10c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/47c0276e-a602-474d-a92f-b22bee338a7c)
+
+En mi caso ya existen las claves.
+
+Ahora vamos a la ruta /etc/dovecot/conf.d y modificamos los archivos 10-mail.conf, 10-ssl.conf y 10-auth.conf:
+
+
+En el archivo 10-mail.conf comentamos la línea 30 y descomentamos la 24:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ce622d76-12b9-489c-a026-a53c7f444035)
+
+En el archivo 10-ssl.conf revisamos que existen las líneas 12 y 13:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b72a7eda-df7f-4734-9e20-f5883545b299)
+
+Ahora comprobamos que ambos archivos existen:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d9907587-2f72-49f7-9d79-29fe00719aae)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0446bdcd-9494-4bae-bcb2-ee555317b8cd)
+
+Y por último en el archivo 10-auth.conf descomentamos la línea 10 y ponemos no:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/36817ece-4613-44f3-a7e4-253beef86748)
+
+Reiniciamos el servicio de postfix:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c852dbb3-2de8-4ab6-bb4f-38ce59c41c06)
+
+Y reiniciamos el servicio dovecot:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/174ac686-4efd-41e8-8667-834240e5c057)
+
+Ahora vamos a crea una lista de distribución y añadimos usuarios de correo (añade los que creaste en el ejercicio de correo electrónico)
+Configuramos mailman:
+
+```console
+/usr/lib/mailman/bin/check_perms -f
+```
+
+Debemos ejecutarlo hasta que solo queden 10 errores:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/86767d39-d06b-4916-8211-5fed8e5ce746)
+
+Y ahora ponemos el siguiente comando:
+
+```console
+chown -R list:list /var/lib/mailman/
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2ab57d3a-e3e1-4e25-b931-69d2d378cdeb)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ef90950e-70d2-4379-ac10-043e9fb0e577)
+
+Y volvemos a ejecutar el comando:
+
+```console
+/usr/lib/mailman/bin/check_perms -f
+```
 
 
 ```console
 
 ```
-```console
-
-```
-```console
-
-```
-```console
-
-```
-```console
-
-```
-```console
-
-```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fe8f8e90-ffd1-4b74-8669-8ad2b019a192)
 
 
 ## Práctica 6.4
