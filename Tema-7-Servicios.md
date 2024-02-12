@@ -218,9 +218,114 @@ La instalación lleva un tiempo en realizarse, una vez finalizada cerramos la m�
 
 La instalación lleva un tiempo en realizarse:
 
-```console
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bd380262-3dfe-4512-b251-5783e6b81c4a)
 
+Debemos tener la máquina en adaptador puente, y eliminamos la iso. Volvemos a encender la máquina.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bebd65ee-ac4d-4d7a-ad5f-2ee74684520c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9004aae1-b539-443d-bfe6-fab8ed4b5f9d)
+
+Accedemos desde el navegador a la ip que nos aparece en la captura anterior:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/76ceeedd-3be6-4cfa-8506-7303cd94e044)
+
+Creamos el usuario administrador:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b8e6cae1-e1f8-4495-9d9f-c1262a496472)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c0c092a4-0003-4dd2-858b-3fa5a7166e67)
+
+Accedemos a FreePBX Administration:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f3b64250-f583-43e6-b007-9dd54a10b01a)
+
+Ahora seguimos todos los pasos y en las siguientes ventamos damos a todas skip:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/31fb969b-fe67-40fb-ba03-b87174db8fba)
+
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/089bdcfc-3bde-4caf-b81e-33b196ff1491)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/dd1389f9-73fb-403a-93b6-4cd1cba81089)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c8e5653b-620a-4c47-9ca1-b3a7030e1e0f)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/64032451-7472-4afc-a7ee-417a0bba2759)
+
+En esta última pantalla, nos da un error, debemos dar a apply config.
+
+Volvemos a la máquina y hacemos un reinicio.
+
+En el navegador, refrescamos la web, aceptamos de nuevo todo y nos sale la siguiente web:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f0c6ddb8-d366-441e-adce-958cffc498dc)
+
+
+*Nota: puede que tarde y haya que insistir hasta que salga.
+
+Vamos a conectividad --> outbound routes:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/dad42bed-8876-4c49-9a22-208d7f0942e5)
+
+Debemos crear 4 extensiones telefónicas.
+
+Agregamos la extensión “New Sip [chan-pjsip]” y creamos la extensión del usuario:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6ec400f4-66df-4dd9-a86f-dbc5fd3c6b6e)
+
+Damos a submit y creamos así las 4 extensiones:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/09b892f8-7691-4c1d-aae3-0b49300020d1)
+
+Damos a apply config.
+
+Sincroniza dos extensiones en dos softphones de dos máquinas distintas.
+Instalamos “linphone” en dos máquinas Linux y configuramos los usuarios.
+
+```console
+apt install linphone
 ```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/01fd28aa-b5b4-494b-a0b3-9bbf9e2fcc25)
+
+Abrimos linphone:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b89b4352-7841-4411-8550-d8fac9f1a54d)
+
+Añadimos las cuentas sid:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d577e347-ca99-4238-94b1-b85e21cfec15)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/af8d9940-5ee8-4e91-a74b-fac48fd06a7c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cc25347c-4470-4845-b802-3558f3c024be)
+
+En una máquina Windows descargamos “ZoiPer” y lo instalamos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1684017b-f870-46cd-bf43-2ab99d12ce28)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7fecba37-ec9c-4066-9abf-e6f1ee4f9869)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/aa902137-ebf4-4955-9ccd-b65ac4368058)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0726d5e5-9f1c-4d07-bef2-b362decdbd0b)
+
+Y ya estamos conectados:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d1575ae2-ab39-4f55-9bd8-ec02b9fbf317)
+
+Comprueba el funcionamiento estableciendo comunicación entre ellas.
+Llamamos desde una máquina de Linux:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/84a8245d-1ac4-43b0-b5e1-014b5d010a33)
+
+En windows aceptamos la llamada:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/69643bec-9359-4563-afa7-491093cb5f95)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6a0029ca-b07c-4172-aea9-b6f1686830e4)
+
+Desde windows llamamos a linphone:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c8de6b11-90f7-4ecb-9f88-1c54973900ec)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7555c8e3-14c0-4439-926c-23845787b8b4)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f5c53dda-5a00-4444-b43f-a581d8949b11)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cf58f4c9-deb3-4a30-adcb-cc95e84482f9)
+
+
+
+
 
 ```console
 
