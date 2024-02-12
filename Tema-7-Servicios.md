@@ -1,4 +1,4 @@
-## Práctica 7.1
+## PRÁCTICA 7.1
 
 
 Configuramos una dns para esta máquina:
