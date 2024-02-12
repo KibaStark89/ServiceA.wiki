@@ -133,6 +133,61 @@ Ahora podemos revisar que dichas bibliotecas aparecen:
 
 Y comprobamos que hay archivos en ambas:
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/19047bff-f172-4abf-8bc8-11439cfca701)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9b52f8ec-6e16-462f-8372-da27d9dd71b1)
+
+Vamos a compartir el acceso a la carpeta de imágenes a otro usuario, mediante su email:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a4a7abd2-7b5a-47a3-827b-e2465836b94c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b41f095b-f572-43ba-ae6d-06d250d54db1)
+
+Se genera un enlace:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/68d98f9e-17c2-4811-a83b-8cb090b3063a)
+
+
+Le pasamos este enlace al usuario que queremos que tenga acceso, este acepta y en la app de plex se puede ver lo siguiente:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/075f1116-a5b7-4549-95c2-dd548de50bff)
+
+
+Tenemos acceso a la biblioteca de fotos
+
+## PRÁCTICA 7.3
+
+Configuración de la herramienta OBS para realizar streaming en youtube o twitch. Para ello sigue los siguientes pasos:
+Instalamos y configuramos el OBS para poder emitir en directo.
+Descargamos OBS de la página web y lo instalamos.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2bd5ac0e-b812-4015-b114-bd5f112101a0)
+
+Una vez instalado añadimos las siguientes fuentes:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b6c71054-099c-4e68-8c2a-3fdc382db523)
+
+
+En Ajustes -> Salida->Modo Avanzado podemos configurar la tasa de bits con la que vamos a emitir
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/edf9dc28-2049-474d-87a5-369544767e07)
+
+Configura youtube o twitch para poder emitir en directo.
+Nos registramos en Twitch si no tenemos ya cuenta, en mi caso tengo ya una cuenta.
+
+Nos vamos al perfil y seleccionamos panel de control del creador:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ba4b852b-33c2-48fb-a5de-d3007c68941e)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9878e0e8-8a69-4c87-87d5-f827221a3c41)
+
+En el apartado configuración --> stream, seleccionamos que se guarden las emisiones anteriores:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0fd81c8a-6522-4b0a-8898-f7c73bcd0ef4)
+
+En este mismo apartado copiamos la clave de la transmisión y vamos al obs, en emisiones --> ajustes seleccionamos twitch y pegamos la clave:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9e59b3c3-8461-481a-897f-4ba916079e5b)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5f47919d-4246-4153-819b-342456bfc524)
+
+
 
 
 
