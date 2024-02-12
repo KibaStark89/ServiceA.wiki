@@ -189,7 +189,34 @@ En este mismo apartado copiamos la clave de la transmisión y vamos al obs, en e
 
 
 
+## PRÁCTICA 7.5
 
+Instalación de la central telefónica FreePBX. Para ello sigue los siguientes pasos:
+Instalamos y configuramos FreePBX en Linux.
+
+Descargamos freePBX:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/baa86d18-8563-46b3-a0ad-df7c95618f4c)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b5658e9a-db28-4048-8da2-c9b61772b010)
+
+Creamos una nueva máquina, configuramos la red en modo “Adaptador puente” y cargamos la ISO de freeBPX y procedemos a instalar:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a8abc0f0-ab87-49e1-a0c3-695b54d3f150)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8ae063d6-7603-4b55-8582-7d311f5aefdc)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/34140e62-ab28-45f8-bb54-3fa15ca6e6fc)
+
+Hay que crear la contraseña del root:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8a9f27dd-d083-4ec8-9779-2f6fe5992f63)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b1497892-6915-41c1-bde7-16987d9acf6b)
+
+*Contraseña: alumno
+
+La instalación lleva un tiempo en realizarse, una vez finalizada cerramos la máquina y quitamos la iso:
+
+
+
+La instalación lleva un tiempo en realizarse:
 
 ```console
 
