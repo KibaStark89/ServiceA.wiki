@@ -187,6 +187,8 @@ En este mismo apartado copiamos la clave de la transmisión y vamos al obs, en e
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9e59b3c3-8461-481a-897f-4ba916079e5b)
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5f47919d-4246-4153-819b-342456bfc524)
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/539404e2-4d91-4ef9-99f7-d1c21a8dc7d0)
+
 
 
 ## PRÁCTICA 7.5
