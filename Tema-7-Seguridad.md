@@ -59,11 +59,13 @@ ENABLED=1
 ```
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2089dd3c-5dbc-438b-9c3c-4eb8e624fcca)
 
-
+Reiniciamos el servicio haproxy:
 
 ```console
-
+systemctl reload haproxy
 ```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3241214b-cb6b-4e9e-8621-17dca1a86585)
+
 
 ```console
 
