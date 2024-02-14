@@ -1,4 +1,4 @@
-## PRÁCTICA 1
+## PRÁCTICA 5.1
 
 Realiza un manual incluyendo capturas de pantalla de la instalación y configuración del servidor proxy squid en Linux. 
 Instala los paquetes necesarios con el siguiente comando:
