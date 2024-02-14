@@ -62,7 +62,7 @@ cd /usr/share/squid/errors/es
 Editamos el archivo de denegación:
 
 ```console
-gedit ERR_ACCESS_DENIE
+gedit ERR_ACCESS_DENIED
 ```
 En este archivo modificamos el mensaje de error:
 
@@ -77,6 +77,20 @@ En este archivo modificamos el mensaje de error:
 ```
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bad2e78c-7f76-4c1b-af01-71763f14e0ed)
 
+Modifica la página de error del servidor squid para que aparezca tu nombre.
+
+```console
+gedit  /etc/squid/squid.conf
+```
+Añadimos la siguiente línea
+
+```sh
+error_directory /usr/share/squid/errors/es
+````
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cebf169e-a097-4519-80e2-e2982786293f)
+
+
 Y si recargamos la página web nos sale:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0c0caf1a-d5ff-4707-81e5-125fc62b9865)
@@ -87,21 +101,64 @@ Configura el navegador del cliente para que resuelva las direcciones conectándo
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b6c577e-d838-4388-b67b-6c24ca2d4aa0)
 
-```console
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/667b98b2-8dae-4c44-927a-90884a2f8f77)
 
+Crea las siguientes ACLS para habilitar la navegación a los clientes de una red (al final del fichero de configuración):
+
+*Nota: he cambiado las ips, puesto que he realizado la práctica en casa.
+
+```sh
+acl localhost src 199.168.199.100/24
 ````
 
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cebf169e-a097-4519-80e2-e2982786293f)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/85a70ea3-d72e-48a6-8b50-7882f6f1dd2d)
 
-```console
+* Definición de los puertos no-ssl seguros
 
+```sh
+acl SSL_ports port 443
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8d75e257-a041-43b1-b908-3ad40f069603)
+
+_***Nota, la línea "acl SSL_ports port 443" la he comentado, por si hiciese falta en el futuro***_
+
+* Definición de los puertos ssl seguros
+
+```sh
+acl Safe_ports port 80		# http
+acl Safe_ports port 21		# ftp
+acl Safe_ports port 443		# https
+acl Safe_ports port 70		# gopher
+acl Safe_ports port 210		# wais
+acl Safe_ports port 1025-65535	# unregistered ports
+acl Safe_ports port 280		# http-mgmt
+acl Safe_ports port 488		# gss-http
+acl Safe_ports port 591		# filemaker
+acl Safe_ports port 777		# multiling http
 ````
-```console
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/463efa9f-ee7f-407d-921c-02a72d556a15)
 
-````
-```console
+* Definición de la subred local a la que daremos servicio de navegación
+```sh
+acl loc_subnet src 192.168.199.0/24
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4d644df8-5096-4dd0-9006-025f6b2c1a56)
 
-````
+
+* Lista de direcciones IP que no dispondrán del servicio de navegación que se almacenará en la siguiente ruta: /etc/squid/ip_sin_internet.acl
+
+```sh
+acl ip_sin_internet src "/etc/squid/ip_sin_internet.acl"
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5d183053-159e-45fe-b0df-0bdabb2be0dc)
+
+La configuración final del fichero nos debe quedar así:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/10039c36-8b3c-4bea-93e2-6b15951811ec)
+
+## PRÁCTICA 5.2
+
 ```console
 
 ````
