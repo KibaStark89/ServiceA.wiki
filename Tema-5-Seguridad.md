@@ -5,8 +5,9 @@ Instala los paquetes necesarios con el siguiente comando:
 
 Instalamos squid:
 
+_***Nota: el paquete que se pide en la documentación (squid3 no es compatible con xubuntu 23.10, que es la versión que estoy utilizando)***_
 ```console
-apt-get install squid
+apt-get install squid squidclient squid-cgi systemd-resolved
 ```
 
 Accedemos al fichero de configuración squid.conf y revisamos que el puerto de escucha de squid es el 3128:
@@ -240,12 +241,16 @@ systemctl reload squid
 
 * Comprobamos el funcionamiento del servicio desde los clientes
 
+_****Nota: he usado el mismo cliente, cambiando la ip, para comprobarlo****_
+
 Accede desde un cliente que tiene prohibida la navegación:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6084ee5c-fc43-49c8-b730-eb5ca111386b)
+
 
 Accede desde un cliente que no tiene prohibida la navegación:
 
-
-
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7b4da601-0989-4b24-b3cc-16aace24e5e4)
 
 
 ## PRÁCTICA 5.2
