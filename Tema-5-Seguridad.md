@@ -157,6 +157,97 @@ La configuración final del fichero nos debe quedar así:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/10039c36-8b3c-4bea-93e2-6b15951811ec)
 
+* Define las siguientes reglas de acceso para las ACLS creadas anteriormente:
+    1. Deniega la navegación a los nodos cuyas IP están contenidas en la ACL ip_sin_internet:
+
+```sh
+http_access deny ip_sin_internet
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/24ade340-9a1a-4d5c-bd5b-7dc7d08b6d16)
+
+    2. Permitir a los puertos incluidos en Safe_ports
+
+Esto podemos realizarlo de dos maneras, o bien bloqueando el acceso a todos los puertos que sean distintos de los puertos Safe o dando acceso solo a los puertos Safe, ya que los demás no están definidos:
+
+```sh
+http_access deny !Safe_ports
+```
+
+```sh
+http_access allow Safe_ports
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0ca8bcfd-e761-4c4e-9e78-430ffd675b1d)
+
+    3. Deniega los puertos del método http connect para los puertos ssl inseguros
+```sh
+http_access deny CONNECT !SSL_ports
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/98962c54-6ad9-4a8a-b377-6f56c2049479)
+
+    4. Permite la navegación al localhost
+
+```sh
+http_access allow localhost
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1fb5355a-cc72-4b14-b080-ed916ee70bc9)
+
+    5. Permite la navegación a la subred local (salvo aquellos denegados en la anterior directiva)
+
+```sh
+http_access allow loc_subnet
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/71d95eb0-1c80-4da2-8137-3722ca5e7b0b)
+
+    6. Deniega la navegación al resto
+
+```sh
+http_access deny all
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/aed32e36-c80b-4827-9563-3121a0216b64)
+
+* Crea el fichero /etc/squid3/ip_sin_internet.acl y asegúrate que el usuario squid que se crea por defecto al instalar el servicio puede leer el fichero. Una vez creado edítalo para que contenga las IP de los sistemas a los que se les denegará el acceso.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/91509d10-8621-4402-9d11-33968ed64e53)
+
+* Comprueba que no hay errores en la configuración con: 
+
+```sh
+squid -k parse
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/46a69005-8db9-4d97-9cc4-e90674da3f32)
+
+* Cargamos la configuración con:
+
+```sh
+squid –k configure
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/41e7d219-22a9-44bf-863a-85cc63eddfb0)
+
+
+* Reiniciamos el servicio.
+
+```sh
+systemctl reload squid
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1bee9dfe-100a-48f4-8619-adf6d8f27b5e)
+
+* Comprobamos el funcionamiento del servicio desde los clientes
+
+Accede desde un cliente que tiene prohibida la navegación:
+
+Accede desde un cliente que no tiene prohibida la navegación:
+
+
+
+
+
 ## PRÁCTICA 5.2
 
 ```console
