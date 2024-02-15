@@ -382,13 +382,15 @@ Antes de nada reiniciamos el servicio.
 
 • Demuestra que nos pide autenticarnos y que una vez que nos autenticamos correctamente nos permite navegar correctamente.
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6a18f67b-cf0a-4e04-80b9-b35944ff63b2)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/96c85f4a-824c-4f1e-9b03-760fc2553732)
+
 
 • Demuestra que cuando nos autenticamos erróneamente no nos permite navegar.
 
--Al introducir un usuario que no existe, no puedo navegar.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/56daae32-3e22-41ba-9c89-819bbc3f97b9)
 
-
-
+Me pide de nuevo introducir la contraseña, es decir, no me deja navegar. (esto se ve mejor en el vídeo)
 
 
 ```console
