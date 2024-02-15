@@ -392,6 +392,214 @@ Antes de nada reiniciamos el servicio.
 
 Me pide de nuevo introducir la contraseña, es decir, no me deja navegar. (esto se ve mejor en el vídeo)
 
+## PRÁCTICA 5.3
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy squid en Linux para que no permita el acceso a una lista que contenga uno o más nombres DNS mediante la directiva dstdomain. Este ejercicio se ha de realizar de dos formas:
+
+_**Nota: debemos comentar las líneas creadas en el ejercicio 2, ya que los usuarios sí que tendrían acceso.**_
+
+### 3.A: Sin crear un fichero que contenga los dominios y subdominios a los que queremos denegar el acceso. Para ello hay que seguir estos pasos:
+1. Crea la acl que contenga los dominios y subdominios a los que queremos prohibir el acceso.
+
+```sh
+acl dominios_denegados dstdomain www.google.es
+acl dominios_denegados dstdomain elpais.com
+acl dominios_denegados dstdomain moodle.cmaleon.es
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0b2c4c4b-4af5-40ab-b6ae-7eb3201f2fe1)
+
+2. Crea la regla para denegar el acceso a la acl creada:
+
+```sh
+http_access deny dominios_denegados
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/be78c352-c22c-41a3-bfd0-8b196d2eef13)
+
+3. Comprueba el funcionamiento:
+```console
+systemctl reload squid
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/77c1bf73-d7a4-47e9-8e48-086c0bdb27fd)
+
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/76c994c8-e91d-41fd-89a9-db9e1f2ac229)
+
+
+### 3.B: Crear un fichero que contenga los dominios y subdominios a los que queremos denegar el acceso. Para ello hay que seguir estos pasos:
+
+1. Crea un fichero que contenga los dominios y subdominios a los que queremos prohibir el acceso:
+
+```console
+gedit /etc/squid/dominios_denegados.acl
+```
+
+```sh
+www.marca.com
+moodle.cmaleon.es
+www.facebook.com
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e2c71139-5034-435b-800c-e60bf48b0bfd)
+
+2. Crea la acl para el fichero creado en el apartado anterior.
+
+```sh
+acl dominios_denegados dstdomain "/etc/squid/dominios_denegados.acl"
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ce2d2b87-2af5-420b-a8af-dbdadeefa23f)
+
+3. Crea la regla para denegar el acceso a la acl creada:
+
+```sh
+http_access deny dominios_denegados
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/809ea58e-1835-482a-a91e-16fa1d87581f)
+
+
+
+4. Comprueba el funcionamiento:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/730a5ffb-f5c9-490f-900c-850cd04764f8)
+
+5. Se puede denegar el acceso a la acl creada únicamente a la subred añadiendo “loc_subnet”:
+
+```sh
+http_access deny loc_subnet dominios_denegados
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6d8d18b7-6aad-49a8-afe7-2b5ccd3eb9c5)
+-Desde la subred no podemos acceder a los dominios denegados y desde fuera sí podemos.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4c4b90aa-6f93-4200-bc28-8c73e43bd61f)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0616b587-4136-42cf-a58f-510753fbcbce)
+
+## PRÁCTICA 5.4
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy squid en Linux para que no permita el acceso a unas urls prohibidas que han de pasarse al servidor mediante un fichero de texto que contenga las urls a las que no queremos dar acceso.
+
+* Se agrega al fichero de configuración de squid la acl y la regla de denegación:
+
+```sh
+acl urls_proibildas url_regex "/etc/squid/urls_prohibidas.acl"
+```
+```sh
+http_access deny urls_prohibidas
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1470f720-ef45-4526-889c-51ab34a2fbb8)
+
+-Se crea el fichero url_prohibidas.acl con las urls:
+
+```console
+gedit urls_prohibidas.acl
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/25af5a7f-9737-4249-944c-5dcffb75f230)
+
+-Se reinicia el servicio squid y podemos comprobar que no se puede acceder a esas urls desde los clientes:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b4d12f90-3ef1-44e6-b111-83fb3fda1347)
+
+
+## PRÁCTICA 5.5
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy squid en Linux para que no permita el acceso a unas URLs prohibidas que contengan cadenas de caracteres que han de pasarse al servidor mediante un fichero de texto que contenga las cadenas de caracteres a las que no queremos dar acceso. Por ejemplo, prohibir el acceso a las páginas que contengan la cadena “moodle” en su URL.
+
+* Se agrega al fichero de configuración de squid la acl y la regla de denegación:
+
+```sh
+acl palabras_prohibidas url_regex "/etc/squid/palabras_prohibidas.acl"
+```
+
+```sh
+http_access deny palabras_prohibidas
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2f7208be-8741-4fb6-9a53-64953cad3cbd)
+
+
+* Se crea el fichero url_prohibidas.acl con las palabras prohibidas para las urls:
+
+```console
+gedit palabras_prohibidas
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f92bff75-1690-493e-9a44-e9bbaa1229b6)
+
+* Se reinicia el servicio squid y podemos comprobar que no se puede acceder a las urls con esas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/5d4af0ad-334d-4c0a-9584-bd390885b5ea)
+
+## PRÁCTICA 5.6
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy ccproxy en Windows. Configura las siguientes reglas:
+
+* Primero descargamos CCProxy y lo instalamos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4cf2a5a5-19a2-48e6-966d-5182fef66b3d)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4fdbae4b-0bc8-4e64-ab3c-0202d6f8c6ea)
+
+* Configuramos el acceso proxy de los clientes.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/88a832ac-e134-4417-a74c-4114568909ba)
+
+Vamos a configuración de red --> conexión --> configuración de lan:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b3497f56-529a-459b-907e-77408173e9aa)
+
+* Regla que permita la autenticación básica. Crea dos usuarios y comprueba que puedes acceder a internet con ellos.
+
+En el programa CCProxy creamos dos cuentas de la siguiente manera:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/37726666-6daa-4e57-a3aa-96c6ad1748c0)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/60556f4e-af82-4538-aa2c-5bfdefd38fad)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3af4ce28-11a3-4b90-8e01-5963c1973b15)
+
+-Hay que reiniciar el servidor, detenemos el CCProxy y lo iniciamos de nuevo:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/edef149a-ee5b-4f41-9ae1-441fb6b83860)
+
+Como vemos ahora nos pide usuario y contraseña al acceder a internet.
+
+* También podemos añadir cuentas por IP
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/696f1c20-ba2c-4af4-9625-cb01e12eb558)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b1fa7a0-7edb-49d2-b36a-3564f74e4e61)
+
+• Regla que deniegue el acceso a dominios y subdominios a los que queremos denegar el acceso.
+-Primero creamos la regla y después se la añadimos al usuario:
+
+En acount --> web filter:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1953d330-ee42-479c-893c-687ac9726aea)
+
+Ahora entramos en el usuario y seleccionamos el filtro:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c1d6c5c1-1bc8-4239-95e3-0d212c810d59)
+
+* Reiniciamos el servicio y comprobamos que el usuario “David” no puede acceder a www.marca.com.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/95c26acb-0cd7-460e-80bc-6c73a5a65b0f)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/be8518e9-db42-4d6f-823c-ccb045768ebb)
+
+
+• Regla que deniegue el acceso a URLs prohibidas que debemos pasarle mediante un fichero de texto. Y regla que deniegue el acceso a URLs prohibidas que contengan cadenas de caracteres que han de pasarse mediante un fichero de texto (he creado un fichero en el que aparecen ambos casos).
+
+-Ponemos en el fichero las cadenas de caracteres que no queremos que contengan las URLs.
+
+Primero creamos un fichero de texto con las URLs prohibidas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1099f730-e924-4ba4-8f47-c8ff78efd9b7)
+
+Creamos una regla con el fichero y se la añadimos a un usuario. Reiniciamos el servicio.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fbba5c4c-739d-492f-8b9d-e3b348065bae)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3db80231-28d0-45c3-88b2-4d538ce50561)
+
+El usuario david no puede conectarse a las url que hemos indicado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/eaefdfab-58a3-4736-83a9-bbf43dc56261)
+
+
 
 ```console
 
