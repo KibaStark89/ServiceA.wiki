@@ -255,6 +255,142 @@ Accede desde un cliente que no tiene prohibida la navegación:
 
 ## PRÁCTICA 5.2
 
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy squid en Linux para que permita la autenticación básica NCSA. Para ello sigue los siguientes pasos:
+
+2.1.-Borra las reglas creadas en el ejercicio propuesto 1.
+
+Comentar las líneas de la lista de IPs que no tienen acceso a Internet:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/05a13f0c-7acb-4346-9939-aee1036afc32)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6cde431a-ec97-4e3e-a5d1-6da8cda0cd34)
+
+* Añade a la configuración las directivas de autenticación
+
+auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/usuarios-proxy-passwd
+
+2.2.- Añade a la configuración las directivas de autenticación:
+* auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/usuarios-proxy-passwd
+
+```sh
+auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/usuarios-proxy-passwd
+```
+* auth_param basic children 5
+
+```sh
+auth_param basic children 5
+```
+* auth_param basic realm Squid proxy-caching web server
+
+```sh
+auth_param basic realm Squid proxy-caching web server
+```
+* auth_param basic credentialsttl 2 hours
+
+```sh
+auth_param basic credentialsttl 2 hours
+```
+* auth_param basic casesensitive off
+
+```sh
+auth_param basic casesensitive off
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b355ef12-3a2f-4c81-8c36-3bb5a398b86d)
+
+2.3.-Crea el fichero de usuarios “usuarios-proxy-passwd” y añade los usuarios mortadelo y filemon.
+
+```console
+apt install apache2-utils
+```
+
+```console
+htpasswd -c /etc/squid/usuarios-proxy-passwd mortadelo
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2d1e6b50-9d64-4b44-b737-598b14f474f2)
+
+```console
+htpasswd  /etc/squid/usuarios-proxy-passwd filemon
+```
+
+_***NOTA: los siguientes usuarios van sin la opción -c ya que si no eliminamos al resto de usuarios***_
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/338f6b68-f969-42ee-b6d2-fded07381d26)
+
+Podemos comprobar en el archivo que están ambos usuarios con contraseña encriptada:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fca77710-a9e4-4707-b1b8-aec17433ded8)
+
+2.4.- Añade las ACL de autenticación
+
+```sh
+acl Usuarios_NCSA proxy_auth REQUIRED
+```
+
+2.5.- Añade las reglas de acceso para usuarios autenticados
+
+```sh
+http_access allow loc_subnet Usuarios_NCSA
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7c3e1a81-ce0c-453c-a407-49f751d9e209)
+
+6.- Comprueba el funcionamiento del servicio:
+
+El archivo nos squid.conf nos queda así:
+
+```sh
+
+# 1.6.3.- Definición de los puertos no-SSL seguros 
+acl Safe_ports port 80		# http
+acl Safe_ports port 21		# ftp
+acl Safe_ports port 443		# https
+acl Safe_ports port 70		# gopher
+acl Safe_ports port 210		# wais
+acl Safe_ports port 1025-65535	# unregistered ports
+acl Safe_ports port 280		# http-mgmt
+acl Safe_ports port 488		# gss-http
+acl Safe_ports port 591		# filemaker
+acl Safe_ports port 777		# multiling http
+acl CONNECT method CONNECT
+
+acl localhost src 199.168.199.100/24
+
+# 1.6.5.- Definición de la subred local
+acl loc_subnet src 192.168.199.0/24
+
+
+# 2.2.- Añade a la configuración las directivas de autenticación:
+
+auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/usuarios-proxy-passwd
+auth_param basic children 5
+auth_param basic realm Squid proxy-caching web server
+auth_param basic credentialsttl 2 hours
+auth_param basic casesensitive off
+
+# 2.4.- ACL de autenticación
+acl Usuarios_NCSA proxy_auth REQUIRED
+
+# 2.5.- Reglas de acceso para usuarios autenticados
+http_access allow loc_subnet Usuarios_NCSA
+
+http_port 3128
+
+error_directory /usr/share/squid/errors/es
+```
+Antes de nada reiniciamos el servicio.
+
+• Demuestra que nos pide autenticarnos y que una vez que nos autenticamos correctamente nos permite navegar correctamente.
+
+
+• Demuestra que cuando nos autenticamos erróneamente no nos permite navegar.
+
+-Al introducir un usuario que no existe, no puedo navegar.
+
+
+
+
+
 ```console
 
 ````
