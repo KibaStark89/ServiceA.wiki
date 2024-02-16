@@ -665,29 +665,44 @@ Damos en avanzado, aceptar el riesgo y nos pide usuario y contraseña:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b0aec14e-ea8c-4d79-a89e-7d143b09103b)
 
-
-
-
-
-
-
-
-
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6739787c-6a02-46f7-91a3-64e63ce176ca)
 
 • Regla que deniegue el acceso a URLs prohibidas.
--Accedemos desde un navegador de la red al administrador con la IP GREEN.
 
--Activamos el proxy y el filtro de URLs. A continuación, guardamos la configuración y reiniciamos.
+Activamos el proxy y el filtro de URLs. A continuación, guardamos la configuración y reiniciamos:
 
--En el cliente ponemos de puerta de enlace la IP GREEN y configuramos el navegador proxy.
--Configuramos el filtro agregando los dominios que vamos a bloquear y activamos la lista negra. Guardamos y reiniciamos.
--El cliente no puede acceder a los dominios bloqueados, pero puede entrar en otras páginas.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/24ab38e3-0c74-414c-8b39-c18a36755f13)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/021982b3-46fd-4dfb-8ae6-c0729928ba75)
+
+En el cliente ponemos de puerta de enlace la IP GREEN y configuramos el navegador proxy:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1e09e081-d020-4426-8f7e-244339788af0)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/816f9817-78dd-4949-b639-70e63acd44e2)
+
+En el proxi ponemos la red green de ipfire:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0839b101-54fa-4480-a549-90fd6aec67af)
+
+Configuramos el filtro agregando los dominios que vamos a bloquear y activamos la lista negra. Guardamos y reiniciamos.
+Para ello vamos a RED --> Filtros de url:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8b5e2b6e-be82-4441-b781-3a807495972b)
+
+Abajo guardamos y reiniciamos.
+
+El cliente no puede acceder a los dominios bloqueados, pero puede entrar en otras páginas.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6d4fa0cd-a045-4030-be0d-821e352faddf)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/634a0447-8d6a-4e10-8899-0d970f0495a3)
 
 • Regla que deniegue el acceso a URLs prohibidas que contengan cadenas de caracteres.
--Activamos la lista de frases personalizadas y ponemos la cadena de caracteres.
 
--El cliente no puede acceder a ninguna página que contenga esa cadena de c
+Activamos la lista de frases personalizadas y ponemos la cadena de caracteres:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4c5af389-1100-48cf-ad66-d73829816645)
 
-```console
+El cliente no puede acceder a ninguna página que contenga esa palabra:
 
-````
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/622252af-d6d1-456b-b0a6-8af6d957edee)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0461b6f3-40e8-4be0-b966-110c8d2a3f16)
+
+## PRÁCTICA 5.7
