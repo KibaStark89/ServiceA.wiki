@@ -600,6 +600,93 @@ El usuario david no puede conectarse a las url que hemos indicado:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/eaefdfab-58a3-4736-83a9-bbf43dc56261)
 
 
+## PRÁCTICA 5.7
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy con ipFire. Configura las siguientes reglas:
+
+* Habilitamos dos adaptadores de red para la máquina y configuramos Ipfire:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7696d33f-319e-4c9d-a3d9-bdb6c6f4b571)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/de6dd548-49d7-48bb-8396-f5fe786d0fbd)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b1d8157b-0ba0-4cf0-9fd6-aee4795d462d)
+
+Debemos seleccionar el lenguaje y aceptar la licencia:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7df0cc54-95fa-4598-811d-e65444ffbf9d)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9d378147-2b4f-4b93-bddc-b71128181a7f)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cb6825df-80b2-4b83-8b42-3597fb2737b1)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4df2fee2-5881-4ee7-a856-119e6dcbae87)
+
+Nos pide reiniciar y luego ya damos a instalar:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/88d7408c-f638-46b4-b3a4-9dd2cd54d626)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0f117dee-ce22-450a-b4fe-5b1939d5ac12)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4fe1e202-2a45-443e-849a-25dcce48017a)
+
+Los dos siguientes no se modifica nada. Luego pones la contraseña alumno dos veces. Tipos de configuración de red Green + red:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d1b82254-4298-4126-89d3-c8e369bb118d)
+
+Asignación de controladores y tarjetas. Primero eligimos green y luego red:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6adb6b36-9e5d-46b7-946a-bd83dddea428)
+
+Configuración de dirección. Primero la green. Y ponemos la ip y la máscara:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1da02eba-be55-44fe-a4ea-e895d226a810)
+
+*Nota, he puesto esta ip porque lo hago con una red propia.
+
+Y luego la red. Ahí seleccionar estático y ponemos la ip, la máscara de red y la Gateway:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a27139f6-587d-4a8e-80a1-91e0b0e35e2e)
+ 
+Y le damos a OK.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9c659b8e-bab3-49a9-b3b9-33422b4856f7)
+
+_**Nota: No habilitamos dhcp**_
+ 
+Después de que se haya configurado solo tenemos q poner root y contraseña alumno:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d669cd62-b571-45a5-91ac-96785c150376)
+
+Con ifconfig podemos ver las ips para comprobar que está correcto:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/20bb764b-ef68-4510-976f-e2010924a477)
+
+A continuación en otra máquina de Linux le ponemos una ip de la red (por ejemplo en mi caso 192.168.61.95.
+
+En internet buscamos https://192.168.61.90:444 (la red green y el puerto 444) y accederemos al menú de configuración de ipfire:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/11fc0cc5-1fc2-4ae3-8d1b-cefc4ef2f8bd)
+
+Damos en avanzado, aceptar el riesgo y nos pide usuario y contraseña:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b0aec14e-ea8c-4d79-a89e-7d143b09103b)
+
+
+
+
+
+
+
+
+
+
+• Regla que deniegue el acceso a URLs prohibidas.
+-Accedemos desde un navegador de la red al administrador con la IP GREEN.
+
+-Activamos el proxy y el filtro de URLs. A continuación, guardamos la configuración y reiniciamos.
+
+-En el cliente ponemos de puerta de enlace la IP GREEN y configuramos el navegador proxy.
+-Configuramos el filtro agregando los dominios que vamos a bloquear y activamos la lista negra. Guardamos y reiniciamos.
+-El cliente no puede acceder a los dominios bloqueados, pero puede entrar en otras páginas.
+
+• Regla que deniegue el acceso a URLs prohibidas que contengan cadenas de caracteres.
+-Activamos la lista de frases personalizadas y ponemos la cadena de caracteres.
+
+-El cliente no puede acceder a ninguna página que contenga esa cadena de c
 
 ```console
 
