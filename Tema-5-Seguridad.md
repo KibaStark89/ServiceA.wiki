@@ -738,3 +738,6 @@ Realiza un manual incluyendo capturas de pantalla de la configuración del servi
 -Podemos crear un usuario y requerir autenticación. Vamos a “Users” y creamos el usuario.
 -Configuramos autenticación local.
 -Solo podemos acceder con el usuario “david” a las páginas que no están bloquedas.
+
+
+
