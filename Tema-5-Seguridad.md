@@ -705,4 +705,36 @@ El cliente no puede acceder a ninguna página que contenga esa palabra:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/622252af-d6d1-456b-b0a6-8af6d957edee)
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0461b6f3-40e8-4be0-b966-110c8d2a3f16)
 
-## PRÁCTICA 5.7
+## PRÁCTICA 5.8
+
+Realiza un manual incluyendo capturas de pantalla de la configuración del servidor proxy con pfSense. Configura las siguientes reglas:
+-Instalamos pfSense en una máquina con los dos adaptadores de red en modo “Adaptador puente”
+- Antes de reiniciar extraemos de la unidad óptica la ISO de pfSense.
+
+-Configuramos las IPs.
+-Entramos desde el navegador de la máquina anfitriona para finalizar la instalación. http://IP
+-Configuramos una máquina cliente con la puerta de enlace de la IP LAN de pfsense y comprobamos que se puede acceder a Internet.
+
+-Instalamos Squid en pfsense para configurar el proxy. En el navegador vamos a Package Manager y buscamos squid.
+
+-Instalamos squid.
+
+-Accedemos a la configuración de Squid Proxy Server en “Services”.
+
+-Entramos en la pestaña “Local Cache” y hacemos click en “Clear Disk Cache Now”
+
+-Habilitamos el proxy en la pestaña “General”, comprobamos que es para LAN y ponemos en español los errores. Guardamos la configuración.
+
+-Configuramos el acceso proxy en el navegador del cliente con la IP LAN y el puerto 3128.
+
+• Regla que deniegue el acceso a URLs prohibidas.
+
+-En el apartado Blacklists de ACLs ponemos las URLs prohibidas.
+
+-El cliente no puede acceder a esas páginas, pero puede entrar al resto.
+
+• Regla que deniegue el acceso a URLs prohibidas que contengan cadenas de caracteres.
+
+-Podemos crear un usuario y requerir autenticación. Vamos a “Users” y creamos el usuario.
+-Configuramos autenticación local.
+-Solo podemos acceder con el usuario “david” a las páginas que no están bloquedas.
