@@ -1,4 +1,4 @@
-## PRÁCTICA 7.1
+## PRACTICA 7.1
 
 
 Configuramos una dns para esta máquina:
@@ -324,3 +324,4 @@ Desde windows llamamos a linphone:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f5c53dda-5a00-4444-b43f-a581d8949b11)
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cf58f4c9-deb3-4a30-adcb-cc95e84482f9)
+
