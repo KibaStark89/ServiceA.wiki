@@ -250,7 +250,7 @@ Realiza un manual incluyendo capturas de pantalla de los pasos a seguir para rea
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2c776002-dff2-44f7-b520-c8933d065932)
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/16fe8223-2e5a-447f-aaf3-f8756b4c49b7)
 
-PRACTICA 6.4
+## PRACTICA 6.4
 
 Realiza un manual incluyendo capturas de pantalla de los pasos a seguir para realizar la instalación y configuración de un servidor Radius con OpenVPN. Comprueba el funcionamiento del servicio conectándote desde una máquina cliente al servidor VPN creado.
 
