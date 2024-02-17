@@ -76,3 +76,95 @@
 
 ## PRACTICA 6.2
 
+Realiza un manual incluyendo capturas de pantalla de los pasos a seguir para realizar la instalación y configuración de un servidor VPN pptpd en Linux. Comprueba el funcionamiento del servicio conectándote desde una máquina cliente al servidor VPN creado.
+1. Inicia sesión en xubuntu y abre un terminal como root:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e2344520-6737-47a3-a028-84a97266767d)
+
+2. Instala el paquete pptpd con apt-get install pptpd
+
+```console
+apt-get install pptpd
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/71c12db8-65f1-4abc-8e19-f17955fcced2)
+
+3. Inicia la configuración editando el fichero /etc/pptpd.conf
+
+```console
+gedit /etc/pptpd.conf
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/050da32c-823a-4083-bf80-a80228ee7edb)
+
+4. Al final del fichero incluye las líneas localip 180.180.XX.XX y remote ip 180.180.250.147, 180.180.250.148:
+
+```sh
+localip 192.168.61.20
+remote ip 192.168.61.100-120
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/25f65d85-85e6-4a8d-ba1f-f457b7ecd8bf)
+
+5. Añade un usuario a la VPN. Para ello modifica el archivo /etc/ppp/chap-secrets. Añade la siguiente línea.
+Usuariovpn pptpd Password123 *
+
+```console
+gedit /etc/ppp/chap-secrets
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/54bf7672-d72c-43a4-9d76-5961c31f3b28)
+
+Y añadimos:
+
+```sh
+david pptpd alumno *
+diego pptpd alumno 192.168.61.200
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/eb394559-2401-47d6-9d76-b32628338259)
+
+6. Edita el fichero /etc/sysctl.conf y descomenta la línea (28) net.ipv4.ip_forward=1
+
+```console
+gedit /etc/sysctl.conf
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a93c7c0a-dab5-4f9e-b724-a1589fe2808f)
+
+```console
+systemctl restart pptpd
+```
+```console
+systemctl status pptpd
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/694561cd-9453-4919-bfaf-92a7ec335888)
+
+7. Comprueba el funcionamiento conectando una maquina cliente
+-Configuramos la conexión del cliente Linux:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/41c4d77c-69a0-406b-8189-d447a4857180)
+
+-En red vamos a conexiones VPN y clicamos en “Añadir una conexión VPN”:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c4751297-ceba-4f39-bf83-c06d9304efb7)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d5d36ba5-8081-4136-b882-c5cd78c3f68f)
+
+-Ponemos la IP del servidor VPN y el usuario creado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9e05ce19-b3ce-448d-b6f3-a86081fdbbd9)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1744154a-a01a-4ba3-9cc9-c8d289887a9b)
+
+-Hacemos clic en “Avanzado” y marcamos las dos primeras casillas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b2792aa5-0094-44bb-b345-8adf1c530ed4)
+
+-Guardamos y nos conectamos a la VPN:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/550c5399-570d-46e4-afd5-6ffc74be7766)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e5fe8b8f-a99b-452c-b1d0-45031c3aa151)
+
+
+-No tenemos conexión a Internet.
+-Para poder conectarnos a Internet hay que editar la conexión VPN. En “Ajustes de IPv4” accedemos a “Rutas” y marcamos las dos casillas.
+
+-Ya tenemos acceso a Internet.
+-En cliente Windows:
+
+-En el servidor VPN podemos ver las dos conexiones
