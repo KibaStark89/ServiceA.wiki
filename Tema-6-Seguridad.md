@@ -528,26 +528,89 @@ _**Nota: Cada vez que se crea un NAS hay que reiniciar el servicio**_
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/7f2f7bfa-eac2-4cb2-9b5e-b874f8ce6432)
 
--Descargamos “NTRadPing Test Utility” en la máquina Windows para testear la conexión.
--Ponemos la contraseña del NAS, el usuario y la contraseña del usuario y comprobamos que funciona correctamente.
+-Descargamos “NTRadPing Test Utility” en la máquina Windows para testear la conexión:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/402d0d2b-50b0-4268-afb5-5144f0bbd25a)
+
+-Ponemos la contraseña del NAS, el usuario y la contraseña del usuario y comprobamos que funciona correctamente:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/416b58fe-4781-4e7c-a71a-cc2f378c8042)
 
 2-En otra máquina instalamos OpenVPN y configuramos la autenticación Radius.
--Instalamos OpenVPN vía repositorio.
+
+Hemos descargado el .sh de:  https://github.com/baardoon/OpenVPN-AS-Script/blob/main/openvpn.sh. Lo ejecutamos:
+
+```sh
+#!/bin/bash
+
+echo "Openvpn installation program"
+
+if [[ $EUID -ne 0 ]]; then
+
+   echo "THIS SCRIPT MUST BE RUN AS ROOT!!!!" 
+
+   exit 1
+
+fi
+
+echo "Updating the system..."
+
+sudo apt update -y && sudo apt upgrade -y
+
+echo "Installing features..."
+
+sudo apt -y install ca-certificates wget net-tools gnupg
+
+sudo wget https://as-repository.openvpn.net/as-repo-public.asc -qO /etc/apt/trusted.gpg.d/as-repository.asc
+
+sudo touch /etc/apt/sources.list.d/openvpn-as-repo.list
+
+sudo echo "deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/as-repository.asc] http://as-repository.openvpn.net/as/debian bookworm main" > /etc/apt/sources.list.d/openvpn-as-repo.list
+
+sudo apt update && sudo apt -y install openvpn openvpn-as
+
+echo "All set, enjoy Openvpn!!!!"
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/589fca51-2004-4934-983c-2835b7d38171)
+
 -Al finalizar la instalación tenemos la contraseña del administrador.
--Ya podemos acceder desde el navegador a OpenVPN con la contraseña del administrador.
 
--Por otra parte, entramos en la máquina del servidor Radius y creamos un NAS con la IP del servidor OpenVPN.
--En OpenVPN vamos a la sección de autenticación.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/827fe905-89c9-4d61-9cb8-d92e6661ef67)
 
--Habilitamos la autenticación RADIUS y ponemos la IP del servidor RADIUS con la contraseña NAS.
--Método de autenticación “CHAP”.
--Guardamos la configuración.
+-Ya podemos acceder desde el navegador a OpenVPN con la contraseña del administrador:
 
--Entramos en “Settings” y habilitamos por defecto la autenticación Radius.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3183842a-272e-442c-b583-11a7d22a213a)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/efd2b0d3-456c-4d1c-b82a-31ec1231abfe)
+
+-Por otra parte, entramos en la máquina del servidor Radius y creamos un NAS con la IP del servidor OpenVPN:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3b032244-4b67-4218-b9d6-992c86142b9f)
+
+-En OpenVPN vamos a la sección de autenticación:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/52e7f025-4cc2-47d3-9497-418b2a563587)
+
+-Habilitamos la autenticación RADIUS y ponemos la IP del servidor RADIUS con la contraseña NAS:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/caf76cfa-7685-44fd-b709-1c031f107a33)
+
+-Método de autenticación “CHAP” y guardamos la configuración:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fdd5226f-ad69-43fa-957b-5aad010b099f)
+
+-Entramos en “Settings” y habilitamos por defecto la autenticación Radius:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ba31d2e3-af28-40dd-b7bb-bfefe961e572)
+
 3-Comprobamos que podemos conectarnos a la VPN con la autenticación Radius.
--Desde el navegador ya podemos acceder como cliente con el usuario creado en Radius.
+-Desde el navegador ya podemos acceder como cliente con el usuario creado en Radius:
 
--Descargamos la aplicación para conectarnos desde Windows y la instalamos en una máquina.
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f73d65d4-30d0-4eee-9bf1-622efd3dffa8)
+
+-Descargamos la aplicación para conectarnos desde Windows y la instalamos en una máquina:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/015d67d4-8bff-4e79-83aa-36dcfb964af9)
+
 -Accedemos con la contraseña del usuario Alumno creado en RADIUS.
 
 -En OpenVPN podemos comprobar que el usuario está conectado
