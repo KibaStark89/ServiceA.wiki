@@ -575,7 +575,7 @@ echo "All set, enjoy Openvpn!!!!"
 
 -Al finalizar la instalación tenemos la contraseña del administrador.
 
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/827fe905-89c9-4d61-9cb8-d92e6661ef67)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/49bb0457-76ca-4b07-b5c5-4d4a504e1838)
 
 -Ya podemos acceder desde el navegador a OpenVPN con la contraseña del administrador:
 
