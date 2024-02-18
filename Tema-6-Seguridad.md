@@ -611,6 +611,10 @@ echo "All set, enjoy Openvpn!!!!"
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/015d67d4-8bff-4e79-83aa-36dcfb964af9)
 
--Accedemos con la contraseña del usuario Alumno creado en RADIUS.
+-Accedemos con la contraseña del usuario Alumno creado en RADIUS:
 
--En OpenVPN podemos comprobar que el usuario está conectado
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/12242d5a-6950-453f-b794-b5c2b4f6e4c7)
+
+-En OpenVPN podemos comprobar que el usuario está conectado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/398925ec-2e81-4b3a-b06d-a1d38b6424f6)
