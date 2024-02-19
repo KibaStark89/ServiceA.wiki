@@ -98,49 +98,41 @@ En este trigger vamos a insertar datos en la tabla "compras", al hacerlo se rest
 ```sql
 DELIMITER //
 
+DROP TRIGGER IF EXISTS realizar_compra //
+
 CREATE TRIGGER realizar_compra
-AFTER INSERT ON compras
+BEFORE INSERT ON compras
 FOR EACH ROW
 BEGIN
-    DECLARE v_nombre_vendedor VARCHAR(255);
-    DECLARE v_id_vendedor INT;
-    DECLARE v_cantidad_ventas INT;
-
-    -- Obtener el nombre del vendedor
-    SELECT NombreVendedor INTO v_nombre_vendedor
-    FROM vendedores
-    WHERE IdVendedor = NEW.IdVendedor;
-
+    DECLARE last_id INT;
+    
+    -- Obtener el último IdCompra y sumarle 1
+    SELECT COALESCE(MAX(IdCompra), 0) + 1 INTO last_id FROM compras;
+    
+    -- Asignar el nuevo valor de IdCompra al nuevo registro
+    SET NEW.IdCompra = last_id;
+    
     -- Restar 1 al campo cantidad en la tabla stock
     UPDATE stock
     SET cantidad = cantidad - 1
     WHERE IdVideojuego = NEW.IdVideojuego;
 
-    -- Insertar en la tabla ventas
-    INSERT INTO ventas (IdUsuario, IdVendedor, NombreVendedor)
-    VALUES (NEW.IdUsuario, NEW.IdVendedor, v_nombre_vendedor);
-
-    -- Actualizar la tabla vendedores sumando 1 al campo CantidadVentas
+    -- Sumar 1 a la CantidadVentas de la tabla Vendedores
     UPDATE vendedores
     SET CantidadVentas = CantidadVentas + 1
     WHERE IdVendedor = NEW.IdVendedor;
 
-    -- Comprobar si el vendedor ha superado las 10 ventas
-    SELECT CantidadVentas INTO v_cantidad_ventas
-    FROM vendedores
-    WHERE IdVendedor = NEW.IdVendedor;
-
-    IF v_cantidad_ventas > 10 THEN
-        -- Sumar 200€ al campo PlusVentas de la tabla vendedores
+    -- Verificar si el vendedor tiene 10 o más ventas y actualizar PlusVentas en consecuencia
+    IF (SELECT CantidadVentas FROM vendedores WHERE IdVendedor = NEW.IdVendedor) >= 10 THEN
         UPDATE vendedores
         SET PlusVentas = PlusVentas + 200
         WHERE IdVendedor = NEW.IdVendedor;
     END IF;
 
-    -- Comprobar si el stock del IdVideojuego es inferior a 10 y actualizar el precio en la tabla videojuegos
+    -- Verificar si el stock del IdVideojuego es inferior a 10 y actualizar el precio en la tabla videojuegos
     IF (SELECT cantidad FROM stock WHERE IdVideojuego = NEW.IdVideojuego) < 10 THEN
         UPDATE videojuegos
-        SET Precio = Precio * 0.9 -- Restar un 10%
+        SET Precio = Precio * 0.9 -- Reducir el precio en un 10%
         WHERE IdVideojuego = NEW.IdVideojuego;
     END IF;
 END;
@@ -149,30 +141,44 @@ END;
 DELIMITER ;
 ```
 
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1cdff68c-f4a9-4161-a34c-9ba31311b173)
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/af166dbf-1c0a-409f-a306-6d4e0c7319c6)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c9d6f16b-ac51-4ff7-a56b-72769f0d226a)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c08e987a-fb99-4b84-b462-3ac4c907d6cf)
 
 Estas son las tablas actualmente:
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a4b5e715-cce4-4699-bd0e-7eabccc2c7d9)
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ce3b4055-27c8-41ea-8b7a-675a212b6f00)
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/06aab5fe-880c-439b-990b-da17a871fc94)
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d4e15c3b-b329-45fb-b648-a001860dd8cc)
-
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ed2084b3-f524-4ae4-9ef8-d6013e3eeb7d)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/63e6242e-6382-408f-b163-64d928fc27a3)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/01c0f7fb-58ca-4448-a298-198c94721f3b)
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f0b1f04f-b206-45a7-91ea-eeab4375d7b3)
 
 Vamos a insetar datos en la tabla "compras":
 
 ```sql
 INSERT INTO compras (IdCompra, IdUsuario, IdVendedor, IdVideojuego, FechaCompra, EstadoCompra)
-VALUES (5, 3, 3, 4, '2024-01-20', 'Recibida');
+VALUES (null, 2, 3, 4, '2024-01-2', 'Recibida');
 ```
-*No pongo precio, porque el trigger anterior localiza el precio del artículo.
 
+*En el valor de IdCompra pongo null, ya que es autoincremental.
+**No pongo precio, porque el trigger anterior localiza el precio del artículo.
 
 Ahora comprobamos si se ha ejecutado correctamente. Miramos tabla por tabla.
 
+Compras:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/da497473-021f-4e07-8632-518c6cfb2254)
+
 Stock:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/41d5dca3-01b4-4e1e-897b-24bb21a3b693)
+
+Vendedores:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bc2ed6f8-014d-4f89-93d5-c731d29f70fc)
+
+Ventas:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e8965e90-1a05-4d4d-8dcb-32e30c6f0c66)
+
+Videojuegos:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a11c9aa7-2b1b-4bf6-a121-623ac51b12b4)
+
 
 
 
