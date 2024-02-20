@@ -93,7 +93,7 @@ Como vemos, en el código no hemos puesto el precio del artículo, este ha salid
  
 ### Trigger 3:
 
-En este trigger vamos a insertar datos en la tabla "compras", al hacerlo se resta 1 en la tabla de "stock" en el registro asociado al Id del videojuego adquirido. Además suma 1 a la CantidadVentas de la tabla "Vendedores". Y además revisa el stock del videojuego, si es inferior a 10, entonces se baja el precio de la tabla "videojuegos" un 10%.
+En este trigger vamos a insertar datos en la tabla "compras", al hacerlo se resta 1 en la tabla de "stock" en el registro asociado al Id del videojuego adquirido. Además suma 1 a la CantidadVentas de la tabla "Vendedores" y si CantidadVentas es igual o mayor que 10 inserta el valor de 200 en PlusVentas. También revisa el stock del videojuego, si es inferior a 10, entonces se baja el precio de la tabla "videojuegos" un 10%.
 
 ```sql
 DELIMITER //
@@ -180,38 +180,213 @@ Videojuegos:
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a11c9aa7-2b1b-4bf6-a121-623ac51b12b4)
 
 
-
-
-
 ### Trigger 4:
 
-Es un trigger que actualiza la tabla de stock, cuando se actualiza la tabla videojuegos, revisa si el stock es inferior al mínimo (50) y si es así lo actualiza al mínimo (por ejemplo cuando se realiza un pedido).
+Creamos un trigger que, cuando se actualice el campo EstadoR en la tabla reservas y el valor pase a ser "Entregado": 
+
+1-Revisa el stock, si la cantidad actual es inferior a 5, se actualiza el precio en la tabla IdVideojuego con un 20% de descuento.
+2-Se reste del campo "saldo" de la tabla "Usuarios" el valor del campo Precio de la tabla "videojuegos" donde el IdVideojuego sea igual al IdVideojuego de la tabla "reservas". 
+3-Además en la tabla "Stock" se resta 1 en el campo cantidad del IdVideojuego que sea igual al de la tabla "reservas" que se ha actualizado. 
+4-Si el campo cantidad de la tabla "stock" pasa a tener un valor inferior a 5, se actualiza la tabla ReservaVirtual, sumando en el campo "cantidadvirtual" el valor de "cantidad" de la tabla stock más 20.
+
 ```sql
-DELIMITER // 
-CREATE TRIGGER actualiza_stock_update
-AFTER UPDATE ON videojuegos
+DELIMITER //
+
+CREATE TRIGGER actualizar_stock_saldo
+AFTER UPDATE ON reservas
 FOR EACH ROW
 BEGIN
-    DECLARE v_cantidad INT;
 
-    -- Obtener la cantidad existente en stock del videojuego actualizado
-    SELECT cantidad INTO v_cantidad
-    FROM stock
-    WHERE IdVideojuego = NEW.IdVideojuego;
+-- Declaración de variables
+DECLARE v_Precio DECIMAL(10,2);
+DECLARE v_Cantidad INT;
+DECLARE v_CantidadVirtual INT;
 
-    -- Si la cantidad es menor a 50, se actualiza a la mínima requerida
-    IF v_cantidad < 50 THEN
-        -- Se actualiza la cantidad a la mínima requerida
-        UPDATE stock
-        SET cantidad = 50
-        WHERE IdVideojuego = NEW.IdVideojuego;
+-- Obtener el Precio del videojuego reservado
+SELECT Precio INTO v_Precio
+FROM videojuegos
+WHERE IdVideojuego = NEW.IdVideojuego;
+
+-- Actualizar el saldo en la tabla "Usuarios"
+UPDATE usuarios
+SET Saldo = Saldo - v_Precio
+WHERE IdUsuario = NEW.IdUsuario;
+
+-- Obtener la cantidad actual del videojuego
+SELECT Cantidad INTO v_Cantidad
+FROM stock
+WHERE IdVideojuego = NEW.IdVideojuego;
+
+-- Actualizar el stock en la tabla "Stock"
+UPDATE stock
+SET Cantidad = Cantidad - 1
+WHERE IdVideojuego = NEW.IdVideojuego;
+
+-- Si la cantidad es inferior a 5, actualizar el stock virtual
+IF v_Cantidad < 5 THEN
+  SELECT v_Cantidad INTO v_CantidadVirtual
+  FROM stockvirtual
+  WHERE IdVideojuego = NEW.IdVideojuego;
+
+  UPDATE stockvirtual
+  SET CantidadVirtual = v_CantidadVirtual + 20
+  WHERE IdVideojuego = NEW.IdVideojuego;
+  
+  UPDATE videojuegos
+  SET Precio = Precio * 0.8 -- Reducir el precio en un 20%
+  WHERE IdVideojuego = NEW.IdVideojuego;
+END IF;
+
+END;
+//
+
+DELIMITER ;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a7e5b89b-c1b8-4a1f-8631-53feb1bca386)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f2130f20-23ae-4551-aa13-5fb7676372e9)
+
+
+Estas son las tablas antes de actualizar la tabla reservas que es la que dispara el trigger:
+
+Videojuegos:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1fc7c0c5-a2ca-45e0-bf2a-5f0dc9fef929)
+El videojuego resaltado es el que vamos a usar en esta trigger.
+
+Reservas:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/3e7729ae-022d-4e23-897b-877f9af8d4ad)
+
+
+Usuarios:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/66a99712-987c-4d8a-9e93-8eb41d9b902b)
+
+Stock:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4ce22f7f-ab08-4f53-b453-1f4254ca441b)
+
+Stockvirtual:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/811a17ef-82dc-47d3-af88-9106a373b115)
+
+
+```sql
+UPDATE reservas
+SET EstadoR = 'Entregado'
+WHERE IdReserva = 3;
+```
+
+Videojuegos:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8c6929fa-39d0-4205-a0e7-441a10196fb4)
+
+Reservas:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/266022c3-f86a-4427-bb9e-43074c9991ef)
+
+Usuarios:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/816a2aa6-144e-42e0-af7e-52867b7b3b00)
+
+Stock:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/eb69751d-6201-4a38-8924-f404e8f90ef2)
+
+Stockvirtual:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/bd102acf-f306-453e-9b70-ab07b255c994)
+
+### Trigger 5
+
+Creo un trigger que revise antes de cambiar el correo electrónico del cliente si es el mismo que ya existe:
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER verificar_correo_usuario BEFORE UPDATE ON usuarios FOR EACH ROW
+BEGIN
+    -- Verificar si el correo electrónico ha sido modificado
+    IF NEW.CorreoUsuario = OLD.CorreoUsuario THEN
+        -- Si el correo electrónico es el mismo, cancelar la actualización
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El nuevo correo electrónico es el mismo que el actual';
     END IF;
 END;
 //
+
 DELIMITER ;
-
-![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cfdd54d5-de36-4d32-9858-5678ccd4d6b3)
-
-Para comprobarlo, vamos a hacer un update que no va a generar realmente ningún cambio sobre la tabla videojuegos, pero nos sirve para comprobar si el trigger funciona y actualiza la tabla de stock.
-
 ```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/27ebfdea-0263-4684-baa4-00818f45ba63)
+
+Vamos a comprobar que funcione, la tabla usuarios es esta:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/dad8ffa5-0b97-4a14-aa55-975e67648509)
+
+Probamos poniendo el mismo email al Id 1:
+
+```sql
+UPDATE usuarios
+SET CorreoElectronico = 'maria@gmail.com'
+WHERE IdUsuario = 1;
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/720262a5-585e-4035-9274-8e98a132b90c)
+
+Probamos a ponerle otro email:
+
+```sql
+UPDATE usuarios
+SET CorreoElectronico = 'mariasegundo@gmail.com'
+WHERE IdUsuario = 1;
+```
+Comprobamos que se ha ejecutado correctamente y que se ha cambiado en la tabla:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a0a53b3e-d6d4-434b-a844-5a3c57639293)
+
+### Trigger 6:
+
+Creo un trigger que en la tabla Valoraciones, cuando se actualiza una puntuación, revise si es la misma puntuación que ya existe, si no lo es, entonces se cambia. Además cambia el comentario por defecto:
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER actualizar_puntuacion_comentario
+BEFORE UPDATE ON Valoraciones
+FOR EACH ROW
+BEGIN
+    -- Verifica si la nueva puntuación es igual a la antigua
+    IF NEW.Puntuacion = OLD.Puntuacion THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La nueva puntuación es igual a la anterior';
+    ELSE
+        -- Actualiza el campo Comentario basado en la puntuación
+        IF NEW.Puntuacion < 5 THEN
+            SET NEW.Comentario = 'Es un juego nefasto';
+        ELSEIF NEW.Puntuacion >= 5 AND NEW.Puntuacion <= 8 THEN
+            SET NEW.Comentario = 'Es un gran juego';
+        ELSE
+            SET NEW.Comentario = 'Un juego excelente';
+        END IF;
+
+        -- Actualiza el campo Puntuacion en la tabla Valoraciones
+        SET NEW.Puntuacion = NEW.Puntuacion;
+    END IF;
+END;
+//
+
+DELIMITER ;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/166546a2-7aa9-4f9d-82df-f89a721cf49a)
+
+Esta es la tabla Valoraciones actualmente:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/9d0f1426-aa3d-40b8-b1d8-9ecfc86c1294)
+
+
+```sql
+UPDATE valoraciones
+SET Puntuacion = 8
+Where IdValoracion = 5;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a03b24cd-14d0-4481-b620-7e4ae3661e83)
+
+```sql
+UPDATE valoraciones
+SET Puntuacion = 9
+Where IdValoracion = 5;
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ae41124f-0955-4450-89d9-885c14f467f8)
+
+
+
