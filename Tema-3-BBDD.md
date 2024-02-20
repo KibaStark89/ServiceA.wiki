@@ -529,13 +529,239 @@ Estas son las tablas antes de borrar al jugador con IdJugador 11:
 
 Y tras la eliminación del jugador 11:
 
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/c0e4782f-d4c6-4507-80ed-dde5e04e70e6)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/236d3b35-ddaa-4e93-a655-6961bfbc8aef)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/2ff29708-bf3b-4022-8fa4-ced9e82b470c)
 
 
 ### EJERCICIO D
 
+Cuando se borre un partido, se debe restar un partido ganado, perdido o empatado a los equipos según proceda.
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER borrar_partido
+AFTER DELETE ON partidos
+FOR EACH ROW
+BEGIN
+    UPDATE equipos
+    SET P_ganados = P_ganados - (OLD.Resultado_local > OLD.Resultado_Visitante),
+        P_perdidos = P_perdidos - (OLD.Resultado_local < OLD.Resultado_Visitante),
+        P_empatados = P_empatados - (OLD.Resultado_local = OLD.Resultado_Visitante)
+    WHERE IdEquipo = OLD.IdEquipoL;
+
+    UPDATE equipos
+    SET P_ganados = P_ganados - (OLD.Resultado_Visitante > OLD.Resultado_local),
+        P_perdidos = P_perdidos - (OLD.Resultado_Visitante < OLD.Resultado_local),
+        P_empatados = P_empatados - (OLD.Resultado_Visitante = OLD.Resultado_local)
+    WHERE IdEquipo = OLD.IdEquipoV;
+END;
+//
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/13c9423c-a5b2-4e51-89b8-46c088d0724e)
+
+
+Eliminamos el partido con IdPartido 111:
+
+```sql
+DELETE FROM partidos
+WHERE IdPartido = 111;
+```
+
+Estas son las tablas partidos y equipos antes del borrado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/fa4e65d2-a011-40b6-a2fa-48f0a3ebe407)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1b838445-1820-401f-923f-5fb04af03ad1)
+
+Y quedan así después del borrado:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b2616c33-9e11-4306-abc5-16257a4543b9)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/189f5a55-f69f-4c30-8546-9fcbb176f56e)
+
+### EJERCICIO E
+
+Cuando un jugador meta un gol, se debe actualizar el resultado del partido en el que esté jugando, el número de goles a favor, en contra y los puntos en la clasificación del equipo local y del visitante, y sumar 1 al número de goles totales de ese jugador. (Nota: Hay que comparar el resultado actual con el que había antes de anotarse el gol.)
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER actualizar_resultado_antes_de_gol
+BEFORE INSERT ON Goles
+FOR EACH ROW
+BEGIN
+    -- Obtener el resultado actual del partido antes de anotar el gol
+    DECLARE resultado_local_actual INT;
+    DECLARE resultado_visitante_actual INT;
+    
+    SELECT Resultado_local, Resultado_Visitante
+    INTO resultado_local_actual, resultado_visitante_actual
+    FROM Partidos
+    WHERE IdPartido = NEW.IdPartido;
+
+    -- Actualizar el número total de goles del jugador
+    UPDATE Jugadores
+    SET Goles_total = Goles_total + 1
+    WHERE IdJugador = NEW.IdJugador;
+
+    -- Actualizar el resultado del partido para el equipo local
+    UPDATE Partidos
+    SET Resultado_local = resultado_local_actual + 1
+    WHERE IdPartido = NEW.IdPartido
+    AND IdEquipoL = (SELECT IdEquipo FROM Jugadores WHERE IdJugador = NEW.IdJugador);
+
+    -- Actualizar el resultado del partido para el equipo visitante
+    UPDATE Partidos
+    SET Resultado_Visitante = resultado_visitante_actual + 1
+    WHERE IdPartido = NEW.IdPartido
+    AND IdEquipoV = (SELECT IdEquipo FROM Jugadores WHERE IdJugador = NEW.IdJugador);
+END;
+//
+
+DELIMITER ;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a81f264e-dd0f-4b78-ab4e-6b639572ad15)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/0013f580-15f8-491d-ad47-5501d400a2b0)
+
+Insertamos un gol:
+
+```sql
+INSERT INTO Goles (IdGol, idJugador, IdPartido)
+VALUES (null, 1, 110);
+```
+Estas son las tablas antes de insertar el gol:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/adaa26a7-ad5c-45a3-bf02-3dc591bec580)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f15ed956-bfad-4971-ad1a-e18ecd79bbfe)
+
+Y esta son las tablas después de insertar el gol:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6d50703d-7e00-4b60-a824-cea127c7470f)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e9cdec32-665f-4594-a255-9e56c50b2c80)
+
 
 ### EJERCICIO F
 
+Cuando se borre un equipo, se deben borrar los partidos que haya disputado ese equipo como local o como visitante.
 
-### EJERCICIO E
+```sql
+DELIMITER //
+
+CREATE TRIGGER borrar_partidos_por_equipo
+AFTER DELETE ON Equipos
+FOR EACH ROW
+BEGIN
+    -- Borrar los partidos disputados por el equipo como local
+    DELETE FROM PartidosDisputados WHERE IdPartido IN (SELECT IdPartido FROM Partidos WHERE IdEquipoL = OLD.IdEquipo);
+    
+    -- Borrar los partidos disputados por el equipo como visitante
+    DELETE FROM PartidosDisputados WHERE IdPartido IN (SELECT IdPartido FROM Partidos WHERE IdEquipoV = OLD.IdEquipo);
+END;
+//
+
+DELIMITER ;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/520f3172-dc8b-439e-bec5-59b9c472ede2)
+
+Borramos un equipo:
+
+```sql
+DELETE FROM Equipos WHERE IdEquipo = 10;
+```
+
+Estas son las tablas antes del borrado del equipo:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b4ac01b8-4077-480f-b6a0-f48a998163ae)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a6f64710-7a55-4459-af07-610af701b3e9)
+
+Y así quedan tras el borrado del equipo:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/944abdb5-1f0b-4fac-8460-cc914d789471)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b75995e2-e7a2-410f-a35d-9422e695132e)
+
+### EJERCICIO G
+
+Cuando se borre un partido, se deben borrar los goles de los jugadores en ese partido y actualizar la tabla jugadores restándole al número total de goles del jugador los goles borrados anteriormente.
+
+
+```sql
+DELIMITER //
+
+DROP TRIGGER IF EXISTS borrar_goles_por_partido //
+
+CREATE TRIGGER borrar_goles_por_partido
+AFTER DELETE ON partidos
+FOR EACH ROW
+BEGIN
+    DECLARE total_goles INT;
+
+    -- Calcular la cantidad total de goles de los jugadores que participan en el partido que se está eliminando
+    SELECT COUNT(*) INTO total_goles
+    FROM goles
+    WHERE IdPartido = OLD.IdPartido;
+
+    -- Restar la cantidad total de goles de los jugadores al campo Goles_total en la tabla jugadores
+    UPDATE jugadores
+    SET Goles_total = Goles_total - total_goles
+    WHERE IdJugador IN (SELECT IdJugador FROM goles WHERE IdPartido = OLD.IdPartido);
+
+    -- Eliminar los registros de goles asociados al partido que se está borrando
+    DELETE FROM goles WHERE IdPartido = OLD.IdPartido;
+END;
+//
+```
+
+## PRACTICA 3
+
+Crear una base de datos distribuida utilizando MySQL Workbench
+
+En primer lugar en dos máquinas virtuales instalamos workbench:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f436eb0c-27b1-4dfa-9b15-d52d02fa94d5)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4dd3424e-43d1-4d78-9c66-7a2e856353c1)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/19cff580-17b2-4bcd-8d56-5ca3d8cb9bc5)
+
+Una vez que finaliza la instalación vamos a esta ruta:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/444e8a93-8503-4ec7-a61e-afa8aef0e655)
+
+Y editamos el archivo my:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d93e38e7-fcc8-4742-a931-289085a983aa)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4e36079c-ccb7-4645-9b5f-b52fe6ad67e5)
+
+Comentamos la línea 147 y la línea 140, en ambas máquinas:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/8b89e835-6c27-4b48-a792-ba4e2d66d211)
+
+Guardamos y damos a reiniciar el server mysql:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/890d82af-298b-412b-8937-b7a9b41b4a7f)
+
+Accedemos a workbench y modificamos los privilegios del usuario root:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/911755d1-a0a4-4697-ada7-7ffedfcb1303)
+
+Importamos una base de datos.
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d879b754-5572-42b8-bd5f-76d50f4feee6)
+
+Cambiamos el usuario master:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/6749812f-c671-407b-9131-dfe1723b4b33)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/def91d3e-722c-46c0-b924-2d1d8b203fa3)
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b98f8827-7402-42ff-a4c5-8586be426c31)
+
+La tabla usuarios tiene estos datos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/43a84d60-d19f-4643-a1ea-cd04ef8efd20)
+
+Cambiamos en la máquina 2 el nombre del primer usuario:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/cace8689-70bf-4bf3-9ece-1e5a2bd0bfb3)
+
+Ahora en la máquina 1, aunque actualicemos sigue el nombre anterior.
+
+
+
 
