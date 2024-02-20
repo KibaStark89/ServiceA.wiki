@@ -492,6 +492,43 @@ Y aquí vemos que se han modificado los datos en la tabla:
 
 ### EJERCICIO C
 
+Cuando se borre un jugador de la tabla jugadores, se deben borrar sus datos de la tabla partidosdisputados y restarle 1 al total de jugadores del equipo al que pertenecía.
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER borrar_jugador
+AFTER DELETE ON jugadores
+FOR EACH ROW
+BEGIN
+    -- Eliminar los datos del jugador de la tabla partidosdisputados
+    DELETE FROM partidosdisputados WHERE IdJugador = OLD.IdJugador;
+
+    -- Restar 1 al total de jugadores del equipo al que pertenecía el jugador
+    UPDATE Equipos
+    SET N_jugadores = N_jugadores - 1
+    WHERE IdEquipo = OLD.IdEquipo;
+END;
+//
+
+DELIMITER ;
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/54227103-4f25-4eac-a9dc-1df74cb2cb87)
+
+Vamos a borrar al jugador con id 11:
+
+```sql
+DELETE FROM Jugadores
+WHERE IdJugador = 11;
+```
+Estas son las tablas antes de borrar al jugador con IdJugador 11:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/043f82f4-23c9-42cc-adca-bfa9c4752348)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/1216335a-d1bd-4f17-a762-91eddd8bc7cf)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b2768f1f-5e6a-40fa-995a-4da8ac44c68d)
+
+Y tras la eliminación del jugador 11:
+
 
 
 ### EJERCICIO D
