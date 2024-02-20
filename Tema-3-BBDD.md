@@ -98,8 +98,6 @@ En este trigger vamos a insertar datos en la tabla "compras", al hacerlo se rest
 ```sql
 DELIMITER //
 
-DROP TRIGGER IF EXISTS realizar_compra //
-
 CREATE TRIGGER realizar_compra
 BEFORE INSERT ON compras
 FOR EACH ROW
@@ -388,5 +386,119 @@ Where IdValoracion = 5;
 
 ![image](https://github.com/KibaStark89/ServiceA/assets/158571166/ae41124f-0955-4450-89d9-885c14f467f8)
 
+### Trigger 7:
 
+
+### Trigger 8:
+
+
+### Trigger 9:
+
+
+## PRACTICA 2
+
+
+### EJERCICIO A 
+
+Cuando se ingrese un jugador en la plantilla de un equipo se actualizará el número de jugadores totales que tiene el propio equipo sumándole 1.
+
+```sql
+Delimiter //
+Create trigger a
+After Insert On campeonato.jugadores
+For each row
+Begin
+	Update campeonato.equipos set n_jugadores = n_jugadores + 1
+Where idEquipo = new.idEquipo;
+End;
+//
+Delimiter ;```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/a23686b2-ca3c-4ed9-8abc-2f79e33d79c1)
+
+Insertamos un nuevo jugador:
+
+```sql
+INSERT INTO jugadores (IdJugador, NombreJugador, Posicion, IdEquipo, Goles_total)
+VALUES (null,'Jugador 11', 'Portero', 1, 1);
+```
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/d08211db-0847-44ad-bdfc-3595de12ac8c)
+
+Esta es la tabla equipos antes de insertar el nuevo jugador en el equipo 1:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/507f422e-8f2e-4870-8d0a-4abac8a970ca)
+
+Tras insertar el jugador, vemos que se ha sumado 1 al número total de jugadores del equipo 1:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/b0551369-7369-47ce-a916-29f874bae6b4)
+
+### EJERCICIO B
+
+Cuando se inserte un nuevo partido, se actualizará la tabla equipos sumándole un 1 a partido ganado, perdido o empatado según el resultado del partido.
+
+```sql
+DELIMITER //
+
+CREATE TRIGGER actualizar_partidos_equipos AFTER INSERT ON partidos
+FOR EACH ROW
+BEGIN
+    IF NEW.Resultado_local > NEW.Resultado_visitante THEN
+        UPDATE Equipos
+        SET P_ganados = P_ganados + 1
+        WHERE IdEquipo = NEW.IdEquipoL;
+    ELSEIF NEW.Resultado_local < NEW.Resultado_visitante THEN
+        UPDATE Equipos
+        SET P_perdidos = P_perdidos + 1
+        WHERE IdEquipo = NEW.IdEquipoL;
+    ELSE
+        UPDATE Equipos
+        SET P_empatados = P_empatados + 1
+        WHERE IdEquipo = NEW.IdEquipoL;
+    END IF;
+
+    IF NEW.Resultado_local < NEW.Resultado_visitante THEN
+        UPDATE Equipos
+        SET P_ganados = P_ganados + 1
+        WHERE IdEquipo = NEW.IdEquipoV;
+    ELSEIF NEW.Resultado_local > NEW.Resultado_visitante THEN
+        UPDATE Equipos
+        SET P_perdidos = P_perdidos + 1
+        WHERE IdEquipo = NEW.IdEquipoV;
+    ELSE
+        UPDATE Equipos
+        SET P_empatados = P_empatados + 1
+        WHERE IdEquipo = NEW.IdEquipoV;
+    END IF;
+END;
+//
+
+DELIMITER ;
+```
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/676c20d1-4b47-4517-a0c3-8d8c37ce54ba)
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/e7bb8b93-d500-4e65-8a7a-c5fda1239d21)
+
+Ahora vamos a insertar un nuevo partido y vemos como se modifica la tabla equipo:
+
+```sql
+INSERT INTO Partidos (IdPartido, IdEquipoL, IdEquipoV, Fecha, Resultado_local, Resultado_Visitante)
+VALUES (null,1, 2, '2024-02-19', 2, 1);
+```
+Esta es la tabla equipos antes de ejecutar la inserción de datos:
+
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/f8533556-ceb9-44b9-902a-b2cb7e867180)
+
+Y aquí vemos que se han modificado los datos en la tabla:
+![image](https://github.com/KibaStark89/ServiceA/assets/158571166/4a430b36-9db2-4be3-9ccc-16f899f641aa)
+
+
+### EJERCICIO C
+
+
+
+### EJERCICIO D
+
+
+### EJERCICIO F
+
+
+### EJERCICIO E
 
